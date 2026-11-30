@@ -1,4 +1,11 @@
-AUTTEUR : KOUADIO KOUAKOU VICTORIEN ETUDIANT INGENIEUR 
+AUTTEUR : KOUADIO KOUAKOU VICTORIEN ETUDIANT INGENIEUR
+
+
+RAPPOERT POUR LE PROJET D'architecture-web : 
+
+EC2 + RDS + S3
+- lien de mon app déployé sur AWS : https://16.16.102.150.sslip.io/
+- ip elestic du serveur : 16.16.102.150
 
 # 💘 CILove
 
