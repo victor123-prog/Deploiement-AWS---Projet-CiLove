@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 108" role="img" aria-label="CILove">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a1f"/><stop offset="1" stop-color="#e5304f"/></linearGradient></defs>
+<path d="M60 104C12 68 2 40 20 20 36 4 54 12 60 30 66 12 84 4 100 20 118 40 108 68 60 104Z" fill="url(#g)"/>
+<text x="60" y="58" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="21" fill="#fff"><tspan>CI</tspan><tspan font-style="italic" font-weight="400">Love</tspan></text>
+</svg>

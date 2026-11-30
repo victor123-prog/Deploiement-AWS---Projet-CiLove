@@ -1,0 +1,33 @@
+# Test local : docker compose up --build
+#   Site : http://localhost:8080      E-mails de test (confirmation, mot de passe oublié) : http://localhost:8025
+services:
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_DB: cilove, POSTGRES_USER: cilove, POSTGRES_PASSWORD: cilove }
+    volumes: [ "pgdata:/var/lib/postgresql/data" ]
+    healthcheck: { test: ["CMD-SHELL","pg_isready -U cilove -d cilove"], interval: 5s, retries: 10 }
+  mailpit:
+    image: axllent/mailpit
+    ports: [ "8025:8025" ]
+  mcp:                                  # serveur MCP Python : outils SQL (lecture seule) + recherche sémantique
+    build: ./mcp_server
+    depends_on: { db: { condition: service_healthy } }
+    environment: { DB_HOST: db, DB_NAME: cilove, DB_USER: cilove, DB_PASSWORD: cilove }
+    ports: [ "127.0.0.1:8000:8000" ]    # facultatif : pour l'inspecter avec MCP Inspector (jamais en production)
+  app:
+    build: .
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/cilove
+      DB_USER: cilove
+      DB_PASSWORD: cilove
+      PHOTOS_DIR: /data/photos
+      SEED_DEMO: "true"                   # 24 comptes de démo + matchs + messages (mot de passe Demo1234!), test local uniquement
+      ADMIN_EMAIL: admin@cilove.local      # ce compte (une fois confirmé) devient modérateur
+      SPRING_MAIL_HOST: mailpit
+      SPRING_MAIL_PORT: 1025
+      SMTP_STARTTLS_REQUIRED: "false"      # Mailpit n'a pas de TLS
+      MCP_URL: http://mcp:8000/mcp         # agent de suggestions IA (serveur MCP Python)
+    ports: [ "8080:8080" ]
+    volumes: [ "photos:/data/photos" ]
+volumes: { pgdata: {}, photos: {} }

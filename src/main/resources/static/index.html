@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CILove – Rencontres en ligne</title><link rel="icon" href="logo.svg"><script>try{var t=localStorage.getItem("cilove_theme");if(t&&t!=="auto")document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:16px/1.5 system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;margin:0}
+a{color:var(--heart)}
+body.in{--hh:68px}
+header{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;min-height:var(--hh);padding:8px 24px;background:var(--card);border-bottom:1px solid var(--line)}
+header img{height:46px;display:block}
+#who{justify-self:end;display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap}
+@media(max-width:980px){body.in{--hh:112px}header{grid-template-columns:1fr auto;gap:8px 12px;padding:8px 14px}header nav.t{grid-column:1/-1;order:3;justify-content:flex-start;overflow-x:auto;padding-bottom:4px}}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:9px 18px;font-weight:700}
+.btn{background:linear-gradient(135deg,var(--sun),var(--heart));color:#fff}.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.sm{padding:5px 12px;font-size:.85rem}.danger{background:var(--heart);color:#fff}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.flag{display:flex;height:6px;width:90px;margin:18px 0;border-radius:3px;overflow:hidden}.flag i{flex:1}
+.box{background:var(--card);color:var(--ink);border-radius:16px;padding:22px;width:min(400px,100%);box-shadow:0 20px 50px #0005}
+.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{flex:1;background:transparent;border-radius:8px;color:var(--mut)}.tabs .on{background:var(--bg);color:var(--ink)}
+label{display:block;font-size:.85rem;font-weight:700;margin:9px 0 3px}
+input,select,textarea{width:100%;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.chk{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:.85rem}.chk input{width:auto;margin-top:4px}
+.row{display:flex;gap:10px}.row>*{flex:1}.msg{font-weight:700;min-height:1.4em;margin:8px 0 0}.msg.err{color:var(--heart)}.msg.ok{color:var(--leaf)}
+.lnk{background:none;border:0;padding:0;color:var(--heart);text-decoration:underline;font-weight:600}
+main{width:100%}
+nav.t{display:flex;gap:8px;justify-content:center;margin:0}nav.t button{background:var(--card);border:1px solid var(--line);color:var(--ink);white-space:nowrap}nav.t .on{background:var(--ink);color:var(--bg)}
+.pane{min-height:calc(100dvh - var(--hh));padding:28px 24px 40px;background-position:center;background-size:cover;background-repeat:no-repeat}
+.pane>*{width:100%;max-width:1100px;margin-left:auto;margin-right:auto}
+@media(min-width:900px){.pane.bgfix{background-attachment:fixed}}
+#sug,#prof{background:var(--bg)}#sug>*{max-width:1100px}#prof>*{max-width:820px}
+#disc{background-image:url(img/bg-decouvrir.jpg)}#msg{background-image:url(img/bg-messages.jpg)}#mat{background-image:url(img/bg-match.jpg)}
+#mat,#adm{display:grid;grid-template-columns:minmax(0,860px);justify-content:center;align-content:start;gap:12px}
+#mat>*,#adm>*{max-width:none}
+#disc>p{width:fit-content;background:var(--card);border-radius:999px;padding:4px 16px;margin-top:0;margin-bottom:18px;box-shadow:0 4px 16px #0002}
+.pane .empty{background:var(--card);border-radius:16px;box-shadow:0 8px 30px #0002}
+.bdg{background:var(--heart);color:#fff;border-radius:999px;padding:1px 7px;font-size:.75rem;margin-left:4px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:center;width:fit-content!important;margin-bottom:14px!important;box-shadow:0 8px 30px #0002;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.filters label{margin:0;font-size:.75rem}.filters input,.filters select{width:105px;padding:6px 8px}
+.profile{max-width:380px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.pic{height:300px;display:grid;place-items:center;font:800 6rem Georgia,serif;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover}
+.thumbs{display:flex;gap:6px;padding:8px 12px 0}.thumbs img{width:48px;height:48px;object-fit:cover;border-radius:8px;cursor:pointer;border:1px solid var(--line)}
+.info{padding:14px 20px}.info h2{font-size:1.6rem}.info small{color:var(--mut)}
+.acts{display:flex;gap:12px;padding:0 20px 10px}.acts button{flex:1}.safety{text-align:center;padding:0 0 14px;font-size:.85rem}
+.list{display:grid;gap:10px}.item{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.item .pic{height:54px;width:54px;font-size:1.5rem;border-radius:50%}.item div.n{flex:1;min-width:140px}
+#mat .item{box-shadow:0 8px 28px #0003}
+.item.mi{display:grid;grid-template-columns:auto 1fr auto;gap:10px 16px;align-items:center;padding:16px 18px}
+.item.mi .pic{height:64px;width:64px;font-size:1.7rem}.item.mi .ia{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.item.mi .il{grid-column:1/-1;display:flex;gap:18px;justify-content:center;border-top:1px solid var(--line);padding-top:8px}
+@media(max-width:620px){.item.mi{grid-template-columns:auto 1fr}.item.mi .ia{grid-column:1/-1;justify-content:flex-start}}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,320px));justify-content:center;gap:20px}.dgrid .profile{max-width:none;margin:0;box-shadow:0 12px 36px #0003}.dgrid .pic{height:260px;cursor:pointer}
+.tag{display:inline-block;background:var(--bg);border:1px solid var(--line);color:var(--leaf);border-radius:999px;padding:0 8px;font-size:.75rem;font-weight:700;margin-left:6px}
+#pv .pic{height:360px}
+.sugbox{border-radius:22px;padding:24px;background:linear-gradient(135deg,var(--g1) 0%,var(--g2) 55%,var(--g3) 120%);color:#fff;box-shadow:0 14px 44px color-mix(in srgb,var(--g3) 25%,transparent)}
+.sughead{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:16px}.sughead h2{font-size:clamp(1.4rem,4vw,1.9rem)}.sughead p{margin:6px 0 0;opacity:.92;max-width:560px}
+.sughead .ghost{color:#fff;border-color:#fff9}
+.suglist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:16px}.suglist>.sg:last-child:nth-child(odd){grid-column:1/-1}.suglist>.sgmsg{grid-column:1/-1}
+.sg{display:flex;gap:16px;flex-wrap:wrap;background:var(--card);color:var(--ink);border-radius:18px;padding:14px;box-shadow:0 6px 20px #0003}
+.sg .pic{height:190px;width:150px;flex:none;border-radius:14px;font-size:3.2rem;cursor:pointer}
+@media(max-width:520px){.sg>div[data-act]{width:100%}.sg .pic{width:100%;height:230px}}
+.sg .body{flex:1;min-width:210px}.sg h3{font-size:1.35rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sg h3 small{font:400 .85rem system-ui,sans-serif;color:var(--mut)}
+.rk{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--sun),var(--heart));color:#fff;font:800 1rem system-ui,sans-serif}
+.aff{margin:10px 0 6px;font-size:.9rem}.bar{height:9px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sun),var(--heart))}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px;align-items:center}.chip{background:var(--bg);border:1px solid var(--heart);color:var(--heart);border-radius:999px;padding:2px 11px;font-size:.8rem;font-weight:700}
+.sg .why{margin:4px 0 10px;color:var(--mut);font-size:.9rem}
+.sgmsg{background:var(--card);color:var(--ink);border-radius:14px;padding:20px;text-align:center}
+#aface{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#fff;font-weight:700;font-size:1.4rem;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,#5a1b6b 0%,#1b0d25 70%)}
+#aface .pic{width:180px;height:180px;border-radius:50%;font-size:4.5rem;box-shadow:0 0 0 6px #ffffff22}
+#call.audio #aface{display:flex}#call.audio #remote{position:absolute;width:1px;height:1px;opacity:0}#call.audio #local{display:none}
+.msgr{display:grid;grid-template-columns:310px 1fr;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);height:calc(100dvh - var(--hh) - 56px);min-height:480px;box-shadow:0 20px 60px #0004}
+#convs{overflow:auto;border-right:1px solid var(--line)}
+.cv{display:flex;gap:10px;align-items:center;padding:10px 12px;cursor:pointer;border-bottom:1px solid var(--line)}.cv:hover,.cv.on{background:var(--bg)}
+.cv .pic{width:48px;height:48px;border-radius:50%;font-size:1.2rem;flex:none}.cv .m{flex:1;min-width:0}.cv .m b{display:flex;justify-content:space-between;gap:6px}
+.cv .m small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mut)}
+.dot{width:9px;height:9px;border-radius:50%;background:#22c55e;display:inline-block}
+#thread{display:flex;flex-direction:column;min-width:0;min-height:0}
+#th{display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}#th .pic{width:42px;height:42px;border-radius:50%;font-size:1rem;flex:none}
+#th .grow{flex:1}#th small{color:var(--mut)}#back{display:none}
+#thph{flex:1;display:grid;place-items:center;text-align:center;padding:20px;color:var(--mut)}
+.msgr #log2{flex:1;height:auto;min-height:0;border:0;border-radius:0;margin:0}.msgr #cf{padding:10px;border-top:1px solid var(--line);margin:0}
+.b small{display:block;font-size:.68rem;opacity:.7;margin-top:2px;text-align:right}.tk.rd{opacity:1;font-weight:800}
+.sep{align-self:center;font-size:.72rem;color:var(--mut);background:var(--bg);border-radius:999px;padding:2px 12px;margin:6px 0}
+@media(max-width:720px){.msgr{grid-template-columns:1fr}.msgr #thread{display:none}.msgr.open #convs{display:none}.msgr.open #thread{display:flex}#back{display:inline-block}}
+.empty{text-align:center;color:var(--mut);padding:40px 10px}
+.grid{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.grid div{position:relative}.grid img{width:110px;height:110px;object-fit:cover;border-radius:12px}
+.grid button{position:absolute;top:4px;right:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+dialog{border:0;border-radius:16px;padding:20px;width:min(440px,94vw);background:var(--card);color:var(--ink)}dialog::backdrop{background:#0008}
+#log2{height:320px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0;display:flex;flex-direction:column;gap:6px}
+.b{max-width:80%;padding:7px 12px;border-radius:14px;background:var(--bg);overflow-wrap:anywhere}.b.me{align-self:flex-end;background:linear-gradient(135deg,var(--sun),var(--heart));color:#fff}
+footer{text-align:center;padding:24px 10px;color:var(--mut);font-size:.85rem}footer a{color:var(--mut);margin:0 8px}
+#call{position:fixed;inset:0;background:#0b0610;z-index:10;overflow:hidden}
+#call::before{content:"";position:absolute;inset:0 0 auto 0;height:130px;background:linear-gradient(#000a,#0000);z-index:2;pointer-events:none}
+#remote{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+#local{position:absolute;right:20px;top:20px;z-index:3;width:210px;aspect-ratio:4/3;object-fit:cover;border-radius:20px;border:2px solid #fff;box-shadow:0 8px 30px #0006;transform:scaleX(-1);background:#222}
+#call .clogo{position:absolute;left:22px;top:18px;z-index:3;height:46px;filter:drop-shadow(0 2px 6px #0007)}
+#call .top{position:absolute;left:50%;top:18px;transform:translateX(-50%);z-index:3;color:#fff;text-align:center;text-shadow:0 1px 8px #0009;max-width:calc(100% - 520px)}
+#call .st{font-weight:700;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#call .tm{font-weight:800;font-size:1.25rem;font-variant-numeric:tabular-nums;min-height:1.5em}
+#call .ctl{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:3;display:flex;gap:8px;padding:9px;background:#0d0d10;border-radius:14px;box-shadow:0 10px 40px #0008}
+#call .ctl button{display:grid;place-items:center;width:58px;height:50px;padding:0;border-radius:10px;background:transparent;color:#fff;border:0;position:relative}
+#call .ctl button:hover{background:#ffffff1f}#call .ctl button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#call .ctl .sl{display:none}#call .ctl .off{background:#ffffff26}#call .ctl .off .sl{display:block}
+#call .ctl #hang{width:76px;background:#ef4b4f}#call .ctl #hang:hover{background:#d93c40}
+@media(max-width:720px){#local{width:110px;right:12px;top:12px;border-radius:14px}#call .clogo{height:34px;left:12px;top:14px}#call .top{max-width:calc(100% - 270px);top:12px}#call .ctl{bottom:18px}#call .ctl button{width:50px}}
+#ring{position:fixed;left:50%;top:20px;transform:translateX(-50%);z-index:20;background:var(--card);border-radius:16px;padding:16px 20px;box-shadow:0 10px 40px #0007;display:flex;gap:12px;align-items:center}
+#ring .ok{background:var(--leaf);color:#fff}
+/* --- Pages Matchs / Messages / Profil aux couleurs de la barre --- */
+#mat .empty{background:var(--brand);color:#fff;border:0}
+#mat .item.mi{position:relative;overflow:hidden;padding-left:26px}
+#mat .item.mi::before,#prof .card::before{content:"";position:absolute;background:linear-gradient(180deg,var(--g1),var(--g2) 55%,var(--g3))}
+#mat .item.mi::before{left:0;top:0;bottom:0;width:8px}
+#prof{background:linear-gradient(160deg,var(--g1) 0%,var(--g2) 55%,var(--g3) 130%)}
+@media(min-width:900px){#prof{background-attachment:fixed}}
+#prof .card{position:relative;overflow:hidden;border:0;padding-top:26px;box-shadow:0 12px 36px #0004}
+#prof .card::before{left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,var(--g1),var(--g2) 55%,var(--g3))}
+#convs::before{content:"Conversations";display:flex;align-items:center;position:sticky;top:0;z-index:1;height:68px;padding:0 18px;background:var(--brand);color:#fff;font:700 1.15rem Georgia,"Times New Roman",serif}
+#th{min-height:68px;background:var(--brand);color:#fff;border-bottom:0}
+#th small{color:#ffffffcc}#th .ghost,#th .lnk{color:#fff;border-color:#fff9}#th .ghost:hover{background:#ffffff26}
+#th .btn{background:#fff;color:var(--g1)}
+#convs .empty{background:none;box-shadow:none}
+.cv.on{background:color-mix(in srgb,var(--heart) 14%,var(--card))}
+.msgr{border:0}
+/* --- Visite guidée --- */
+#tour{position:fixed;inset:0;z-index:30}
+#tour .tp{position:absolute;background:rgba(20,8,28,.42);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);transition:all .28s ease}
+#tring{position:absolute;border-radius:16px;box-shadow:0 0 0 3px #fff,0 0 0 8px color-mix(in srgb,var(--g3) 60%,transparent);transition:all .28s ease}
+#tbox{position:absolute;width:min(380px,calc(100vw - 24px));background:var(--card);color:var(--ink);border-radius:18px;padding:18px 20px 16px;box-shadow:0 18px 60px #0007;border-top:6px solid var(--g3);border-image:linear-gradient(90deg,var(--g1),var(--g2) 55%,var(--g3)) 1}
+#tbox h3{font-size:1.3rem;margin:2px 0 6px}#tbox p{margin:0 0 14px;color:var(--mut)}#tstep{font-size:.78rem;font-weight:700;color:var(--heart)}
+#tbox .tact{display:flex;gap:8px;align-items:center}#tbox .tact .grow{flex:1}
+
+/* --- Thèmes --- */
+#themeDlg{width:min(480px,94vw)}#themeDlg h3{font-size:1.4rem}
+#themeGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:12px}
+.thm{display:flex;flex-direction:column;gap:8px;padding:8px;border-radius:14px;background:var(--bg);color:var(--ink);border:2px solid var(--line);text-align:left;font-weight:700}
+.thm[aria-pressed=true]{border-color:var(--heart);box-shadow:0 0 0 3px color-mix(in srgb,var(--heart) 25%,transparent)}
+.thm .sw{position:relative;display:block;height:62px;border-radius:10px;overflow:hidden;border:1px solid #0002}
+.thm .sw i{position:absolute;left:0;right:0;top:0;height:20px}.thm .sw b{position:absolute;left:10px;right:10px;bottom:8px;height:20px;border-radius:6px;box-shadow:0 2px 6px #0003}
+.thm .nm{font-size:.9rem}
+
+/* --- Likes reçus + notifications --- */
+#likesBox{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 8px 28px #0003}
+#likesBox h3{background:var(--brand);color:#fff;padding:14px 20px;font-size:1.2rem}
+#likesBox .item.mi{border:0;border-radius:0;border-top:1px solid var(--line);box-shadow:none;background:transparent}
+#likesBox .bio{font-size:.85rem;color:var(--mut);margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html{scroll-padding-top:calc(var(--hh) + 12px)}
+#toasts{position:fixed;right:16px;bottom:16px;z-index:25;display:grid;gap:10px;width:min(370px,calc(100vw - 24px))}
+.toast{background:var(--card);color:var(--ink);border-radius:16px;box-shadow:0 12px 40px #0006;padding:12px 14px;border-left:6px solid var(--heart);display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;animation:tin .25s ease}
+.toast .pic{width:48px;height:48px;border-radius:50%;font-size:1.2rem}.toast .full{grid-column:1/-1}
+.toast .ta{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
+@keyframes tin{from{transform:translateX(30px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.toast{animation:none}}
+</style>
+<link rel="stylesheet" href="aws.css"></head><body>
+<div class="util"><div class="in"><a href="#faq">Aide</a><a href="#auth" data-f="log">Mon compte</a>
+<button class="pbtn" id="pbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ppop" aria-label="Profil CILove"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.2-6.5 8-6.5s7 2 8 6.5"/></svg></button></div>
+<div id="ppop" hidden role="dialog" aria-label="Profil CILove"><h3>Profil CILove</h3><p>Votre profil améliore vos échanges et vos suggestions sur CILove.</p><a class="btn lg" href="#auth" data-f="reg">Créer un profil ou se connecter</a></div></div>
+<header><a class="brand" href="/" aria-label="CILove – accueil"><img src="logo.svg" alt="CILove"></a>
+<nav class="lp-nav" aria-label="Sections"><a href="#nouveautes">Découvrir CILove</a><a href="#fonctionnalites">Suggestions IA</a><a href="#comment">Comment ça marche</a><a href="#securite">Sécurité</a><a href="#faq">Aide</a></nav>
+<nav class="t" hidden><button class="on sugtab" data-v="sug">✨ Suggestions IA</button><button data-v="disc">Découvrir</button><button data-v="mat">Mes matchs<span class="bdg" id="mb" hidden></span></button><button data-v="msg">💬 Messages<span class="bdg" id="ub" hidden></span></button><button data-v="prof">Mon profil</button><button data-v="adm" id="admTab" hidden>Modération</button></nav>
+<div id="hr"><button class="tbtn" id="themeBtn" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg><span>Thème</span></button><a class="lp-act tl" href="#auth" data-f="log">Se connecter</a><a class="btn sq lp-act" href="#auth" data-f="reg">Créer un compte</a><div id="who" hidden><span id="me"></span> <button class="ghost sm" id="help" type="button" title="Visite guidée" aria-label="Visite guidée">?</button><button class="ghost sm" id="out">Se déconnecter</button></div></div></header>
+
+<div id="landing">
+<section class="hx" id="top">
+<svg class="hx-art" viewBox="0 0 700 700" aria-hidden="true" focusable="false">
+<defs><clipPath id="hc"><circle cx="300" cy="300" r="290"/></clipPath></defs>
+<circle cx="300" cy="300" r="290" fill="var(--art)"/>
+<g clip-path="url(#hc)" fill="none" stroke="var(--art-line)" stroke-width="2.6" stroke-linecap="round">
+<path d="M205 111C208 102 212 78 225 55C237 32 274 -5 280 -28C287 -52 273 -66 265 -86C257 -105 241 -125 232 -144C223 -163 215 -189 211 -198"/>
+<path d="M335 542C343 530 369 500 382 472C395 444 420 397 411 372C401 348 349 332 325 326C300 320 277 322 263 335C249 347 257 387 243 402C230 417 207 419 183 423C158 428 111 430 96 432"/>
+<path d="M231 326C241 335 269 359 289 380C310 401 329 427 352 451C374 474 403 504 426 519C449 534 467 546 490 541C513 535 553 494 566 485"/>
+<path d="M74 192C65 185 23 166 19 150C15 134 40 121 50 97C59 73 80 32 75 8C71 -17 42 -48 21 -49C-1 -51 -28 -6 -54 -1C-80 4 -122 -16 -135 -19"/>
+<path d="M503 199C497 185 485 125 470 111C454 96 431 104 410 115C390 126 349 154 346 178C342 201 370 238 390 258C409 278 445 280 464 298C482 316 498 337 503 365C507 392 493 447 491 463"/>
+<path d="M217 538C222 546 243 571 245 589C246 607 223 627 225 648C227 669 258 696 257 715C256 734 233 742 220 761C207 781 202 822 179 833C156 843 104 835 84 823C63 811 62 769 58 759"/>
+<path d="M254 224C252 213 253 178 241 161C230 145 206 139 185 126C163 113 132 89 111 84C90 79 77 88 57 95C37 102 2 121 -9 126"/>
+<path d="M336 545C348 536 383 502 408 495C433 489 467 487 486 505C504 523 517 572 519 602C522 632 504 657 502 683C501 709 507 733 510 757C513 782 504 811 521 832C538 852 598 872 613 880"/>
+<path d="M268 89C261 97 228 118 228 137C227 156 241 196 262 202C283 207 329 174 355 168C381 162 398 176 417 168C437 160 462 127 471 119"/>
+<path d="M227 96C233 86 265 60 264 37C263 13 224 -18 219 -44C215 -71 224 -99 236 -121C248 -144 285 -152 293 -178C301 -205 293 -250 284 -280C275 -311 247 -346 240 -359"/>
+<path d="M524 439C509 442 458 443 435 455C413 468 392 488 389 513C387 537 411 571 419 601C428 631 429 670 440 693C451 716 481 717 485 742C489 767 483 822 464 844C446 866 389 869 374 874"/>
+<path d="M472 430C474 445 500 501 487 520C475 539 421 537 396 545C371 553 358 563 336 567C313 572 285 582 263 570C242 559 231 519 206 500C181 480 134 456 112 456C89 456 78 492 71 500"/>
+<path d="M284 212C276 202 247 176 235 150C224 124 234 74 216 57C199 40 147 63 129 46C111 29 105 -19 109 -46C112 -73 149 -88 149 -114C149 -139 129 -176 109 -200C90 -223 46 -247 33 -256"/>
+<path d="M555 244C544 243 507 232 491 240C476 249 482 288 461 295C440 302 392 271 367 281C341 291 330 352 308 357C285 362 245 320 232 313"/>
+<path d="M219 326C217 341 195 394 206 417C217 439 257 465 285 463C314 462 358 434 374 408C391 383 393 329 384 310C375 291 331 296 321 294"/>
+</g><g clip-path="url(#hc)" fill="#0b4fd6">
+<circle cx="205" cy="111" r="9"/>
+<circle cx="211" cy="20" r="9"/>
+<circle cx="335" cy="542" r="9"/>
+<circle cx="231" cy="326" r="9"/>
+<circle cx="566" cy="485" r="9"/>
+<circle cx="74" cy="192" r="9"/>
+<circle cx="503" cy="199" r="9"/>
+<circle cx="491" cy="463" r="9"/>
+<circle cx="217" cy="538" r="9"/>
+<circle cx="254" cy="224" r="9"/>
+<circle cx="20" cy="126" r="9"/>
+<circle cx="336" cy="545" r="9"/>
+<circle cx="268" cy="89" r="9"/>
+<circle cx="471" cy="119" r="9"/>
+<circle cx="227" cy="96" r="9"/>
+<circle cx="524" cy="439" r="9"/>
+<circle cx="374" cy="580" r="9"/>
+<circle cx="472" cy="430" r="9"/>
+<circle cx="284" cy="212" r="9"/>
+<circle cx="33" cy="20" r="9"/>
+<circle cx="555" cy="244" r="9"/>
+<circle cx="219" cy="326" r="9"/>
+<circle cx="321" cy="294" r="9"/>
+</g>
+<path transform="translate(150 200) scale(1.8)" d="M0 6C-9-4-7-12 0-8 7-12 9-4 0 6Z" fill="#ff5c7a" stroke="var(--art-line)" stroke-width="1.2"/>
+<path transform="translate(430 140) scale(1.6)" d="M0 6C-9-4-7-12 0-8 7-12 9-4 0 6Z" fill="#ff5c7a" stroke="var(--art-line)" stroke-width="1.2"/>
+<path transform="translate(330 420) scale(2.0)" d="M0 6C-9-4-7-12 0-8 7-12 9-4 0 6Z" fill="#ff5c7a" stroke="var(--art-line)" stroke-width="1.2"/>
+<path transform="translate(500 380) scale(1.5)" d="M0 6C-9-4-7-12 0-8 7-12 9-4 0 6Z" fill="#ff5c7a" stroke="var(--art-line)" stroke-width="1.2"/>
+<path d="M360 700a150 150 0 0 1 300 0Z" fill="#a855f7" opacity=".95"/>
+<rect x="470" y="470" width="70" height="250" rx="35" transform="rotate(32 505 595)" fill="#0b5cd6"/>
+<rect x="560" y="430" width="56" height="230" rx="28" transform="rotate(24 588 545)" fill="#a8b3c4"/>
+<circle cx="560" cy="455" r="20" fill="#9fe0f7"/><circle cx="615" cy="445" r="20" fill="#ffb3d1"/>
+</svg>
+<div class="wrap">
+  <div class="hx-card"><h1>Une vraie rencontre commence par un visage et une voix.</h1>
+    <div class="flag"><i style="background:var(--sun)"></i><i style="background:#fff"></i><i style="background:var(--leaf)"></i></div>
+    <p class="lead">Réservé aux personnes majeures. Créez votre profil, likez, discutez, puis appelez-vous en vidéo dès que le like est réciproque.</p>
+    <div class="acts2"><a class="btn lg" href="#auth" data-f="reg">Créer mon compte</a><a class="lnk" href="#auth" data-f="log">J’ai déjà un compte</a></div></div>
+  <div class="box" id="auth">
+    <div class="tabs"><button class="on" data-f="reg">Créer mon compte</button><button data-f="log">Me connecter</button></div>
+    <p class="msg" id="lmsg"></p>
+    <form id="reg"><label>Prénom<input name="firstName" required maxlength="50"></label>
+      <label>Email<input type="email" name="email" autocomplete="email" required></label>
+      <label>Mot de passe (8 caractères min.)<input type="password" name="password" minlength="8" autocomplete="new-password" required></label>
+      <div class="row"><label>Date de naissance<input type="date" name="birthDate" id="bd" required></label>
+      <label>Je suis<select name="gender"><option>Femme</option><option>Homme</option></select></label></div>
+      <label>Ville<input name="city" placeholder="Abidjan" maxlength="80"></label>
+      <label>À propos de moi<textarea name="bio" rows="2" maxlength="500"></textarea></label>
+      <label class="chk"><input type="checkbox" name="acceptTerms" required><span>J’ai 18 ans ou plus et j’accepte les <a href="terms.html" target="_blank">CGU</a> et la <a href="privacy.html" target="_blank">politique de confidentialité</a>.</span></label>
+      <button class="btn" style="width:100%;margin-top:10px">Commencer</button></form>
+    <form id="log" hidden><label>Email<input type="email" name="email" autocomplete="email" required></label>
+      <label>Mot de passe<input type="password" name="password" autocomplete="current-password" required></label>
+      <button class="btn" style="width:100%">Me connecter</button>
+      <p><button type="button" class="lnk" data-f="forgot">Mot de passe oublié ?</button></p></form>
+    <form id="forgot" hidden><p>Saisissez votre e-mail : nous vous enverrons un lien pour choisir un nouveau mot de passe.</p>
+      <label>Email<input type="email" name="email" required></label><button class="btn" style="width:100%;margin-top:10px">Envoyer le lien</button>
+      <p><button type="button" class="lnk" data-f="log">Retour</button></p></form>
+    <form id="reset" hidden><label>Nouveau mot de passe<input type="password" name="password" minlength="8" autocomplete="new-password" required></label>
+      <button class="btn" style="width:100%;margin-top:10px">Enregistrer</button></form>
+  </div>
+</div></section>
+
+<div class="sheet">
+<section class="sec" id="nouveautes"><h2>Nouveautés</h2>
+  <p class="sub">Découvrez ce que CILove vous permet de faire, de votre première visite à votre premier appel.</p>
+  <div class="ncards"><a class="nc" href="#auth" data-f="reg"><div class="im" style="background-image:url(img/bg-decouvrir.jpg)"><span class="chipm">Découvrir</span></div><div class="bd"><h3>Parcourez les célibataires et filtrez par âge ou par ville</h3><p>Seuls les profils célibataires du sexe opposé s’affichent. Un geste pour passer, un geste pour liker.</p><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></div></a><a class="nc" href="#auth" data-f="reg"><div class="im" style="background-image:url(img/bg-match.jpg)"><span class="chipm">Matchs</span></div><div class="bd"><h3>Un like réciproque, et la conversation commence</h3><p>Dès que le like est réciproque, écrivez-vous puis appelez-vous en audio ou en vidéo sans quitter CILove.</p><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></div></a><a class="nc" href="#auth" data-f="reg"><div class="im" style="background-image:url(img/bg-messages.jpg)"><span class="chipm">Messages</span></div><div class="bd"><h3>Une messagerie en temps réel</h3><p>Présence « en ligne », accusés de lecture et notifications : toutes vos conversations au même endroit.</p><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></div></a><a class="nc" href="#auth" data-f="reg"><div class="im shapes"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><span class="chipm">Suggestions IA</span></div><div class="bd"><h3>Vos 5 meilleurs profils compatibles, avec le pourcentage d’affinité</h3><p>Créez votre profil, écrivez quelques lignes sur vous et laissez l’assistant IA faire le tri.</p><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></div></a></div></section>
+
+<section class="sec" id="fonctionnalites"><h2>Dépassez le simple like pour trouver de vraies affinités</h2>
+  <p class="sub">Notre assistant IA lit votre « À propos de moi », le compare à celui des autres célibataires et vous présente les profils avec qui vous avez le plus de points communs. Cliquez sur l’icône pour commencer.</p>
+  <div class="dk"><div class="tip">Cliquez sur l’icône pour commencer !</div>
+    <a class="ico" href="#auth" data-f="reg" aria-label="Créer mon compte CILove"><span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C4 15 2 10.5 4.2 7.2 6 4.6 9.7 4.7 12 8c2.3-3.3 6-3.4 7.8-.8C22 10.5 20 15 12 21z" fill="#fff"/></svg></span>CILove</a>
+    <div class="info"><h3>Bienvenue sur CILove !</h3><p>CILove est la plateforme de rencontres qui met le visage et la voix au centre : photos, messages, appels audio et vidéo.</p><p>Avec l’assistant IA, recevez chaque jour vos 5 meilleures suggestions, avec le pourcentage d’affinité et les points communs.</p><p>Cliquez sur l’icône pour créer votre compte !</p></div></div></section>
+
+<section class="sec" id="comment"><h2>Comment ça marche</h2>
+  <p class="sub">De l’inscription au premier appel, tout se passe au même endroit.</p>
+  <div class="steps"><div class="st"><span class="n">Étape 1</span><h3>Créez votre profil</h3><p>Prénom, ville, quelques photos et un mot sur vous. Il faut avoir 18 ans ou plus.</p></div><div class="st"><span class="n">Étape 2</span><h3>Découvrez et likez</h3><p>Parcourez les suggestions de l’IA ou la liste des célibataires, puis likez les profils qui vous plaisent.</p></div><div class="st"><span class="n">Étape 3</span><h3>Matchez et discutez</h3><p>Quand le like est réciproque, c’est un match : la messagerie s’ouvre et vous voyez qui est en ligne.</p></div><div class="st"><span class="n">Étape 4</span><h3>Appelez-vous</h3><p>Passez à l’appel audio ou vidéo en un clic pour vous rencontrer avant de vous voir.</p></div></div></section>
+
+<section class="sec" id="securite"><div class="split">
+  <div><h2>Une rencontre en toute confiance</h2>
+    <p class="sub">Vous gardez la main : vous choisissez ce que vous partagez, vous pouvez signaler ou bloquer un profil à tout moment et supprimer votre compte quand vous le souhaitez.</p>
+    <a class="moreln" href="privacy.html">Lire la politique de confidentialité <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
+  <div class="fqs" id="faq"><details class="fq"><summary>Qui peut s’inscrire sur CILove ?</summary><p>CILove est réservé aux personnes de 18 ans et plus. Une adresse e-mail valide est nécessaire pour créer un compte.</p></details><details class="fq"><summary>Mes photos sont-elles protégées ?</summary><p>Les données de localisation (GPS) de vos photos sont supprimées automatiquement et l’accès aux photos est réservé aux membres connectés.</p></details><details class="fq"><summary>Comment fonctionnent les suggestions IA ?</summary><p>L’assistant lit votre « À propos de moi », le compare à celui des autres célibataires et vous présente les profils avec le plus de points communs.</p></details><details class="fq"><summary>Que faire en cas de comportement abusif ?</summary><p>Chaque profil propose les boutons « Signaler » et « Bloquer ». Vous ne verrez plus le profil concerné et notre équipe examine le signalement.</p></details><details class="fq"><summary>Puis-je supprimer mon compte ?</summary><p>Oui, à tout moment depuis « Mon profil » : vous pouvez télécharger vos données ou supprimer définitivement votre compte.</p></details></div></div></section>
+
+<div class="ctawrap"><section class="cta"><svg class="hx-art" viewBox="0 0 700 700" aria-hidden="true" focusable="false">
+<defs><clipPath id="hc2"><circle cx="300" cy="300" r="290"/></clipPath></defs>
+<circle cx="300" cy="300" r="290" fill="var(--art)"/>
+<g clip-path="url(#hc2)" fill="none" stroke="var(--art-line)" stroke-width="2.6" stroke-linecap="round">
+<path d="M205 111C208 102 212 78 225 55C237 32 274 -5 280 -28C287 -52 273 -66 265 -86C257 -105 241 -125 232 -144C223 -163 215 -189 211 -198"/>
+<path d="M335 542C343 530 369 500 382 472C395 444 420 397 411 372C401 348 349 332 325 326C300 320 277 322 263 335C249 347 257 387 243 402C230 417 207 419 183 423C158 428 111 430 96 432"/>
+<path d="M231 326C241 335 269 359 289 380C310 401 329 427 352 451C374 474 403 504 426 519C449 534 467 546 490 541C513 535 553 494 566 485"/>
+<path d="M74 192C65 185 23 166 19 150C15 134 40 121 50 97C59 73 80 32 75 8C71 -17 42 -48 21 -49C-1 -51 -28 -6 -54 -1C-80 4 -122 -16 -135 -19"/>
+<path d="M503 199C497 185 485 125 470 111C454 96 431 104 410 115C390 126 349 154 346 178C342 201 370 238 390 258C409 278 445 280 464 298C482 316 498 337 503 365C507 392 493 447 491 463"/>
+<path d="M217 538C222 546 243 571 245 589C246 607 223 627 225 648C227 669 258 696 257 715C256 734 233 742 220 761C207 781 202 822 179 833C156 843 104 835 84 823C63 811 62 769 58 759"/>
+<path d="M254 224C252 213 253 178 241 161C230 145 206 139 185 126C163 113 132 89 111 84C90 79 77 88 57 95C37 102 2 121 -9 126"/>
+<path d="M336 545C348 536 383 502 408 495C433 489 467 487 486 505C504 523 517 572 519 602C522 632 504 657 502 683C501 709 507 733 510 757C513 782 504 811 521 832C538 852 598 872 613 880"/>
+<path d="M268 89C261 97 228 118 228 137C227 156 241 196 262 202C283 207 329 174 355 168C381 162 398 176 417 168C437 160 462 127 471 119"/>
+<path d="M227 96C233 86 265 60 264 37C263 13 224 -18 219 -44C215 -71 224 -99 236 -121C248 -144 285 -152 293 -178C301 -205 293 -250 284 -280C275 -311 247 -346 240 -359"/>
+<path d="M524 439C509 442 458 443 435 455C413 468 392 488 389 513C387 537 411 571 419 601C428 631 429 670 440 693C451 716 481 717 485 742C489 767 483 822 464 844C446 866 389 869 374 874"/>
+<path d="M472 430C474 445 500 501 487 520C475 539 421 537 396 545C371 553 358 563 336 567C313 572 285 582 263 570C242 559 231 519 206 500C181 480 134 456 112 456C89 456 78 492 71 500"/>
+<path d="M284 212C276 202 247 176 235 150C224 124 234 74 216 57C199 40 147 63 129 46C111 29 105 -19 109 -46C112 -73 149 -88 149 -114C149 -139 129 -176 109 -200C90 -223 46 -247 33 -256"/>
+<path d="M555 244C544 243 507 232 491 240C476 249 482 288 461 295C440 302 392 271 367 281C341 291 330 352 308 357C285 362 245 320 232 313"/>
+<path d="M219 326C217 341 195 394 206 417C217 439 257 465 285 463C314 462 358 434 374 408C391 383 393 329 384 310C375 291 331 296 321 294"/>
+</g><g clip-path="url(#hc2)" fill="#0b4fd6">
+<circle cx="205" cy="111" r="9"/>
+<circle cx="211" cy="20" r="9"/>
+<circle cx="335" cy="542" r="9"/>
+<circle cx="231" cy="326" r="9"/>
+<circle cx="566" cy="485" r="9"/>
+<circle cx="74" cy="192" r="9"/>
+<circle cx="503" cy="199" r="9"/>
+<circle cx="491" cy="463" r="9"/>
+<circle cx="217" cy="538" r="9"/>
+<circle cx="254" cy="224" r="9"/>
+<circle cx="20" cy="126" r="9"/>
+<circle cx="336" cy="545" r="9"/>
+<circle cx="268" cy="89" r="9"/>
+<circle cx="471" cy="119" r="9"/>
+<circle cx="227" cy="96" r="9"/>
+<circle cx="524" cy="439" r="9"/>
+<circle cx="374" cy="580" r="9"/>
+<circle cx="472" cy="430" r="9"/>
+<circle cx="284" cy="212" r="9"/>
+<circle cx="33" cy="20" r="9"/>
+<circle cx="555" cy="244" r="9"/>
+<circle cx="219" cy="326" r="9"/>
+<circle cx="321" cy="294" r="9"/>
+</g>
+<path transform="translate(150 200) scale(1.8)" d="M0 6C-9-4-7-12 0-8 7-12 9-4 0 6Z" fill="#ff5c7a" stroke="var(--art-line)" stroke-width="1.2"/>
+<path transform="translate(430 140) scale(1.6)" d="M0 6C-9-4-7-12 0-8 7-12 9-4 0 6Z" fill="#ff5c7a" stroke="var(--art-line)" stroke-width="1.2"/>
+<path transform="translate(330 420) scale(2.0)" d="M0 6C-9-4-7-12 0-8 7-12 9-4 0 6Z" fill="#ff5c7a" stroke="var(--art-line)" stroke-width="1.2"/>
+<path transform="translate(500 380) scale(1.5)" d="M0 6C-9-4-7-12 0-8 7-12 9-4 0 6Z" fill="#ff5c7a" stroke="var(--art-line)" stroke-width="1.2"/>
+<path d="M360 700a150 150 0 0 1 300 0Z" fill="#a855f7" opacity=".95"/>
+<rect x="470" y="470" width="70" height="250" rx="35" transform="rotate(32 505 595)" fill="#0b5cd6"/>
+<rect x="560" y="430" width="56" height="230" rx="28" transform="rotate(24 588 545)" fill="#a8b3c4"/>
+<circle cx="560" cy="455" r="20" fill="#9fe0f7"/><circle cx="615" cy="445" r="20" fill="#ffb3d1"/>
+</svg>
+  <div class="hx-card"><h2>Prêt(e) pour une vraie rencontre ?</h2><p>Créez votre compte en une minute et découvrez vos premières suggestions.</p>
+  <a class="btn lg" href="#auth" data-f="reg">Créer mon compte</a></div></section></div>
+</div>
+</div>
+
+<main id="app" hidden>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="hxart" viewBox="0 0 700 700">
+<defs><clipPath id="hcs"><circle cx="300" cy="300" r="290"/></clipPath></defs>
+<circle cx="300" cy="300" r="290" fill="var(--art)"/>
+<g clip-path="url(#hcs)" fill="none" stroke="var(--art-line)" stroke-width="2.6" stroke-linecap="round">
+<path d="M205 111C208 102 212 78 225 55C237 32 274 -5 280 -28C287 -52 273 -66 265 -86C257 -105 241 -125 232 -144C223 -163 215 -189 211 -198"/>
+<path d="M335 542C343 530 369 500 382 472C395 444 420 397 411 372C401 348 349 332 325 326C300 320 277 322 263 335C249 347 257 387 243 402C230 417 207 419 183 423C158 428 111 430 96 432"/>
+<path d="M231 326C241 335 269 359 289 380C310 401 329 427 352 451C374 474 403 504 426 519C449 534 467 546 490 541C513 535 553 494 566 485"/>
+<path d="M74 192C65 185 23 166 19 150C15 134 40 121 50 97C59 73 80 32 75 8C71 -17 42 -48 21 -49C-1 -51 -28 -6 -54 -1C-80 4 -122 -16 -135 -19"/>
+<path d="M503 199C497 185 485 125 470 111C454 96 431 104 410 115C390 126 349 154 346 178C342 201 370 238 390 258C409 278 445 280 464 298C482 316 498 337 503 365C507 392 493 447 491 463"/>
+<path d="M217 538C222 546 243 571 245 589C246 607 223 627 225 648C227 669 258 696 257 715C256 734 233 742 220 761C207 781 202 822 179 833C156 843 104 835 84 823C63 811 62 769 58 759"/>
+<path d="M254 224C252 213 253 178 241 161C230 145 206 139 185 126C163 113 132 89 111 84C90 79 77 88 57 95C37 102 2 121 -9 126"/>
+<path d="M336 545C348 536 383 502 408 495C433 489 467 487 486 505C504 523 517 572 519 602C522 632 504 657 502 683C501 709 507 733 510 757C513 782 504 811 521 832C538 852 598 872 613 880"/>
+<path d="M268 89C261 97 228 118 228 137C227 156 241 196 262 202C283 207 329 174 355 168C381 162 398 176 417 168C437 160 462 127 471 119"/>
+<path d="M227 96C233 86 265 60 264 37C263 13 224 -18 219 -44C215 -71 224 -99 236 -121C248 -144 285 -152 293 -178C301 -205 293 -250 284 -280C275 -311 247 -346 240 -359"/>
+<path d="M524 439C509 442 458 443 435 455C413 468 392 488 389 513C387 537 411 571 419 601C428 631 429 670 440 693C451 716 481 717 485 742C489 767 483 822 464 844C446 866 389 869 374 874"/>
+<path d="M472 430C474 445 500 501 487 520C475 539 421 537 396 545C371 553 358 563 336 567C313 572 285 582 263 570C242 559 231 519 206 500C181 480 134 456 112 456C89 456 78 492 71 500"/>
+<path d="M284 212C276 202 247 176 235 150C224 124 234 74 216 57C199 40 147 63 129 46C111 29 105 -19 109 -46C112 -73 149 -88 149 -114C149 -139 129 -176 109 -200C90 -223 46 -247 33 -256"/>
+<path d="M555 244C544 243 507 232 491 240C476 249 482 288 461 295C440 302 392 271 367 281C341 291 330 352 308 357C285 362 245 320 232 313"/>
+<path d="M219 326C217 341 195 394 206 417C217 439 257 465 285 463C314 462 358 434 374 408C391 383 393 329 384 310C375 291 331 296 321 294"/>
+</g><g clip-path="url(#hcs)" fill="#0b4fd6">
+<circle cx="205" cy="111" r="9"/>
+<circle cx="211" cy="20" r="9"/>
+<circle cx="335" cy="542" r="9"/>
+<circle cx="231" cy="326" r="9"/>
+<circle cx="566" cy="485" r="9"/>
+<circle cx="74" cy="192" r="9"/>
+<circle cx="503" cy="199" r="9"/>
+<circle cx="491" cy="463" r="9"/>
+<circle cx="217" cy="538" r="9"/>
+<circle cx="254" cy="224" r="9"/>
+<circle cx="20" cy="126" r="9"/>
+<circle cx="336" cy="545" r="9"/>
+<circle cx="268" cy="89" r="9"/>
+<circle cx="471" cy="119" r="9"/>
+<circle cx="227" cy="96" r="9"/>
+<circle cx="524" cy="439" r="9"/>
+<circle cx="374" cy="580" r="9"/>
+<circle cx="472" cy="430" r="9"/>
+<circle cx="284" cy="212" r="9"/>
+<circle cx="33" cy="20" r="9"/>
+<circle cx="555" cy="244" r="9"/>
+<circle cx="219" cy="326" r="9"/>
+<circle cx="321" cy="294" r="9"/>
+</g>
+<path transform="translate(150 200) scale(1.8)" d="M0 6C-9-4-7-12 0-8 7-12 9-4 0 6Z" fill="#ff5c7a" stroke="var(--art-line)" stroke-width="1.2"/>
+<path transform="translate(430 140) scale(1.6)" d="M0 6C-9-4-7-12 0-8 7-12 9-4 0 6Z" fill="#ff5c7a" stroke="var(--art-line)" stroke-width="1.2"/>
+<path transform="translate(330 420) scale(2.0)" d="M0 6C-9-4-7-12 0-8 7-12 9-4 0 6Z" fill="#ff5c7a" stroke="var(--art-line)" stroke-width="1.2"/>
+<path transform="translate(500 380) scale(1.5)" d="M0 6C-9-4-7-12 0-8 7-12 9-4 0 6Z" fill="#ff5c7a" stroke="var(--art-line)" stroke-width="1.2"/>
+<path d="M360 700a150 150 0 0 1 300 0Z" fill="#a855f7" opacity=".95"/>
+<rect x="470" y="470" width="70" height="250" rx="35" transform="rotate(32 505 595)" fill="#0b5cd6"/>
+<rect x="560" y="430" width="56" height="230" rx="28" transform="rotate(24 588 545)" fill="#a8b3c4"/>
+<circle cx="560" cy="455" r="20" fill="#9fe0f7"/><circle cx="615" cy="445" r="20" fill="#ffb3d1"/>
+</symbol></svg>
+<section class="pb" id="pband"><svg class="hx-art" viewBox="0 0 700 700" aria-hidden="true" focusable="false"><use href="#hxart"/></svg>
+  <div class="pbw"><div class="hx-card"><h1 id="pbt">Suggestions IA</h1><p class="lead" id="pbs"></p></div></div></section>
+  <div id="sug" class="pane"><section class="sugbox" aria-live="polite">
+    <div class="sughead"><div><h2>✨ Vos 5 meilleures suggestions</h2><p>Notre assistant IA lit votre « À propos de moi », le compare à celui des autres célibataires et vous présente les profils avec qui vous avez le plus de points communs.</p></div><button class="ghost sm" id="sugRefresh">Actualiser</button></div>
+    <div class="suglist" id="sugList"><p class="sgmsg">Analyse des profils en cours…</p></div></section></div>
+  <div id="msg" class="pane bgfix" hidden><div class="msgr"><aside id="convs">
+    <div class="cvh"><h2>Discussions</h2><label class="cs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="cs" type="search" placeholder="Rechercher une discussion" autocomplete="off" aria-label="Rechercher une discussion"></label></div>
+    <div class="cvl" id="cvl"></div></aside>
+    <section id="thread"><div id="thph"><div><div class="bigico">💬</div><b>Vos messages</b><p>Sélectionnez une conversation pour écrire à l’un de vos matchs.</p></div></div><div id="th" hidden></div><div id="log2" hidden></div>
+      <form id="cf" hidden><div class="inw"><input id="ct" maxlength="1000" autocomplete="off" placeholder="Aa" aria-label="Votre message"><button type="button" class="ibtn ghost" id="emojiBtn" aria-label="Choisir un emoji" aria-expanded="false" aria-controls="emojiPop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.2c.9 1.2 2.1 1.8 3.5 1.8s2.6-.6 3.5-1.8"/><circle cx="9" cy="9.8" r="1" fill="currentColor"/><circle cx="15" cy="9.8" r="1" fill="currentColor"/></svg></button></div>
+        <button type="submit" class="ibtn ghost send" id="sendBtn" aria-label="Envoyer" title="Envoyer" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6l-.1 6.5L15 12 3.3 13.9z"/></svg></button><button type="button" class="ibtn ghost" id="likeBtn" aria-label="Envoyer un pouce" title="Envoyer un 👍">👍</button>
+        <div id="emojiPop" hidden role="dialog" aria-label="Emojis"></div></form></section></div></div>
+  <div id="disc" class="pane bgfix" hidden><form class="filters" id="flt"><label>Âge min<input type="number" id="f_minAge" min="18" max="99" placeholder="18"></label><label>Âge max<input type="number" id="f_maxAge" min="18" max="99" placeholder="99"></label>
+    <label>Ville<input id="f_city" placeholder="Abidjan"></label><button class="btn sm">Filtrer</button></form><p><small>Profils célibataires du sexe opposé uniquement.</small></p><div id="cards"></div></div>
+  <div id="mat" class="pane bgfix" hidden><section id="likesBox" aria-live="polite" hidden></section><div id="matList" class="list"></div></div>
+  <div id="prof" class="pane" hidden>
+    <div class="card"><h3>Mes photos</h3><p><small>JPEG ou PNG, 6 maximum. Les données de localisation des photos sont supprimées automatiquement.</small></p><div class="grid" id="myphotos"></div>
+      <input type="file" id="up" accept="image/jpeg,image/png"><p class="msg err" id="pmsg"></p></div>
+    <div class="card"><h3>Mes informations</h3><form id="pf"><label>Prénom<input name="firstName" maxlength="50"></label><div class="row"><label>Ville<input name="city" maxlength="80"></label>
+      <label>Genre<select name="gender"><option>Femme</option><option>Homme</option></select></label></div><label>À propos de moi<textarea name="bio" rows="3" maxlength="500"></textarea></label>
+      <label class="chk"><input type="checkbox" name="single"><span>Je suis célibataire (mon profil apparaît dans les recherches des personnes du sexe opposé)</span></label>
+      <p><button class="btn sm">Enregistrer</button> <button type="button" class="ghost sm" id="seeMe">Voir ma page</button> <span class="msg ok" id="pfok"></span></p></form></div>
+    <div class="card"><h3>Utilisateurs bloqués</h3><div class="list" id="blocked"></div></div>
+    <div class="card"><h3>Mes données</h3><p><small>Vous pouvez à tout moment télécharger vos données ou supprimer définitivement votre compte.</small></p>
+      <button class="ghost sm" id="exp">Télécharger mes données</button> <button class="danger sm" id="del">Supprimer mon compte</button></div></div>
+  <div id="adm" class="pane" hidden></div>
+</main>
+<footer><div class="fg"><div><img src="logo.svg" alt="CILove"><p class="tag2">Rencontres en ligne réservées aux personnes majeures.</p></div>
+<div class="lp-only"><h4>Découvrir</h4><a href="#nouveautes">Nouveautés</a><a href="#fonctionnalites">Suggestions IA</a><a href="#comment">Comment ça marche</a></div>
+<div class="lp-only"><h4>Aide et sécurité</h4><a href="#securite">Sécurité</a><a href="#faq">Questions fréquentes</a></div>
+<div><h4>Informations légales</h4><a href="legal.html">Mentions légales</a><a href="privacy.html">Confidentialité</a><a href="terms.html">CGU</a></div></div>
+<div class="fb"><span>© CILove</span><span>Réservé aux personnes de 18 ans et plus</span></div></footer>
+
+<dialog id="pv"><div id="pvBody"></div><p style="text-align:right;margin:8px 0 0"><button class="ghost sm" id="pvc">Fermer</button></p></dialog>
+<dialog id="rep"><h3>Signaler un profil</h3><form id="rf"><label>Motif<select id="rr"><option value="FAKE">Faux profil</option><option value="SCAM">Arnaque / demande d’argent</option><option value="HARASSMENT">Harcèlement ou propos déplacés</option>
+  <option value="INAPPROPRIATE">Photo ou contenu inapproprié</option><option value="UNDERAGE">Personne mineure</option><option value="OTHER">Autre</option></select></label>
+  <label>Détails (facultatif)<textarea id="rd" rows="3" maxlength="1000"></textarea></label><p><small>Vous ne verrez plus ce profil. Notre équipe examinera le signalement.</small></p>
+  <p style="text-align:right"><button type="button" class="ghost sm" id="rc">Annuler</button> <button class="danger sm">Envoyer</button></p></form></dialog>
+<div id="ring" hidden><span id="ringTxt"></span><button class="ok sm" id="acc">Répondre</button><button class="danger sm" id="dec">Refuser</button></div>
+<div id="toasts" aria-live="polite"></div>
+<dialog id="themeDlg"><h3>Choisir un thème</h3><p><small>Votre choix est mémorisé sur cet appareil.</small></p><div id="themeGrid"></div>
+  <p style="text-align:right;margin:14px 0 0"><button class="ghost sm" id="themeClose" type="button">Fermer</button></p></dialog>
+<div id="tour" hidden><i class="tp" id="tpT"></i><i class="tp" id="tpB"></i><i class="tp" id="tpL"></i><i class="tp" id="tpR"></i><div id="tring"></div>
+  <div id="tbox" role="dialog" aria-live="polite" aria-labelledby="tt"><div id="tstep"></div><h3 id="tt"></h3><p id="tx"></p>
+    <div class="tact"><button class="lnk" id="tskip" type="button">Passer la visite</button><span class="grow"></span><button class="ghost sm" id="tprev" type="button">Précédent</button><button class="btn sm" id="tnext" type="button">Suivant</button></div></div></div>
+<div id="call" hidden><video id="remote" autoplay playsinline></video><div id="aface"></div><video id="local" autoplay playsinline muted></video>
+  <img class="clogo" src="logo.svg" alt="CILove"><div class="top"><div class="st" id="cst"></div><div class="tm" id="ctm"></div></div>
+  <div class="ctl"><button id="mic" type="button" aria-label="Couper le micro" title="Couper le micro"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/><path class="sl" d="M4 4l16 16"/></svg></button><button id="hang" type="button" aria-label="Raccrocher" title="Raccrocher"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14c5-4 13-4 18 0l-2 3-3-1.5v-2.5a11 11 0 0 0-6 0v2.5L5 17z"/></svg></button><button id="cam" type="button" aria-label="Couper la caméra" title="Couper la caméra"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/><path class="sl" d="M4 4l16 16"/></svg></button></div></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(u,m='GET',b){const o={method:m,headers:{}};if(b instanceof FormData)o.body=b;else if(b!==undefined){o.headers['Content-Type']='application/json';o.body=JSON.stringify(b)}
+  const r=await fetch(u,o);let d=null;try{d=await r.json()}catch{}if(!r.ok)throw{status:r.status,error:d&&d.error};return d}
+const ERR={EMAIL_TAKEN:'Un compte existe déjà avec cet e-mail. Connectez-vous.',SUSPENDED:'Ce compte est suspendu. Contactez le support.',BAD_CREDENTIALS:'Email ou mot de passe incorrect.',
+  UNDERAGE:'CILove est réservé aux personnes de 18 ans et plus.',TERMS:'Acceptez les conditions pour continuer.',INVALID_TOKEN:'Ce lien est invalide ou a expiré.'};
+const hues=[['#ff8a1f','#e5304f'],['#7a1d63','#e5304f'],['#138a53','#2a1233'],['#3a1450','#ff8a1f']];
+const pic=(p,c='pic')=>{const h=hues[p.id%hues.length];return `<div class="${c}" style="--c1:${h[0]};--c2:${h[1]}">${p.photos&&p.photos.length?`<img loading="lazy" src="/api/photos/${p.photos[0]}" alt="Photo de ${esc(p.firstName)}">`:esc(p.firstName[0]).toUpperCase()}</div>`};
+let vid=true,me=null,ws,pc,stream,peer=null,offer=null,queue=[],known={},cards=[],chatPeer=null,unread={},repId=null;
+
+// ---------- Connexion / inscription ----------
+const d18=new Date();d18.setFullYear(d18.getFullYear()-18);$('#bd').max=d18.toISOString().slice(0,10);
+const say=(t,ok)=>{const m=$('#lmsg');m.textContent=t||'';m.className='msg '+(ok?'ok':'err')};
+function showForm(f){['reg','log','forgot','reset'].forEach(x=>$('#'+x).hidden=x!==f);$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));say('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b)showForm(b.dataset.f)});
+const q0=new URLSearchParams(location.search);
+if(q0.get('verified')){showForm('log');say(q0.get('verified')==='1'?'Adresse confirmée ! Vous pouvez vous connecter.':ERR.INVALID_TOKEN,q0.get('verified')==='1')}
+let resetTok=q0.get('reset');if(resetTok){showForm('reset');history.replaceState(null,'','/')}
+if(q0.get('verified'))history.replaceState(null,'','/');
+const data=f=>Object.fromEntries(new FormData(f));
+$('#reg').onsubmit=async e=>{e.preventDefault();const d=data(e.target);d.acceptTerms=!!d.acceptTerms;
+  try{enter(await api('/api/auth/register','POST',d))}
+  catch(x){say(ERR[x.error]||'Vérifiez les champs (mot de passe ≥ 8 caractères, e-mail valide).')}};
+$('#log').onsubmit=async e=>{e.preventDefault();try{enter(await api('/api/auth/login','POST',data(e.target)))}
+  catch(x){say(ERR[x.error]||'Erreur de connexion.')}};
+$('#forgot').onsubmit=async e=>{e.preventDefault();await api('/api/auth/forgot','POST',data(e.target));showForm('log');say('Si cette adresse correspond à un compte, un lien de réinitialisation vient d’être envoyé.',true)};
+$('#reset').onsubmit=async e=>{e.preventDefault();try{await api('/api/auth/reset','POST',{token:resetTok,password:data(e.target).password});showForm('log');say('Mot de passe modifié. Connectez-vous.',true)}catch(x){say(ERR[x.error]||'Mot de passe trop court.')}};
+$('#out').onclick=async()=>{await api('/api/auth/logout','POST');me=null;ws&&ws.close();location.reload()};
+const BAND={sug:['Suggestions IA','Vos profils les plus compatibles, choisis par notre assistant IA.'],disc:['Découvrir','Parcourez les célibataires et filtrez-les par âge ou par ville.'],mat:['Mes matchs','Les personnes dont le like est réciproque : écrivez-leur ou appelez-les.'],msg:['Messages','Toutes vos conversations au même endroit.'],prof:['Mon profil','Gérez vos photos, vos informations et vos données.'],adm:['Modération','Signalements en attente de traitement.']};
+function setBand(v){const t=BAND[v]||BAND.sug;$('#pbt').textContent=t[0];$('#pbs').textContent=t[1];$('#pband').classList.toggle('compact',v==='msg')}
+function enter(m){me=m;document.body.classList.add('in');$('#landing').hidden=true;$('#app').hidden=false;$('#who').hidden=false;$('nav.t').hidden=false;$('#me').textContent=m.profile.firstName+' ';$('#admTab').hidden=m.role!=='ADMIN';setBand('sug');connect();loadSug();loadDisc();loadMat();loadConvs();loadLikes(true);setTimeout(maybeTour,1200)}
+api('/api/auth/me').then(enter).catch(()=>{});
+
+// ---------- Onglets ----------
+$$('nav.t button').forEach(b=>b.onclick=()=>{setBand(b.dataset.v);$$('nav.t button').forEach(x=>x.classList.toggle('on',x===b));['sug','disc','mat','msg','prof','adm'].forEach(v=>$('#'+v).hidden=v!==b.dataset.v);
+  ({msg:()=>{loadConvs();if(chatPeer)openChat(chatPeer)},sug:loadSug,mat:()=>{loadMat();loadLikes()},prof:loadProf,adm:loadAdm,disc:loadDisc})[b.dataset.v]()});
+
+// ---------- Découvrir (filtres) ----------
+$('#flt').onsubmit=e=>{e.preventDefault();loadDisc()};
+// ---------- Suggestions IA (serveur MCP : outils SQL + recherche sémantique) ----------
+const SGMSG={needs_bio:'Complétez votre « À propos de moi » (une ou deux phrases suffisent) pour recevoir des suggestions personnalisées. <p><button class="btn sm" data-act="gotoprof">Compléter mon profil</button></p>',
+  no_candidates:'Pas encore de profil compatible pour le moment. Revenez bientôt !',unknown_user:'Compte non éligible aux suggestions.',
+  AI_UNAVAILABLE:'Les suggestions sont momentanément indisponibles. Réessayez dans un instant.',AI_DISABLED:'Les suggestions IA ne sont pas activées sur ce serveur.'};
+async function loadSug(){const box=$('#sugList');box.innerHTML='<p class="sgmsg">Analyse des profils en cours…</p>';
+  try{const r=await api('/api/suggestions');r.suggestions.forEach(x=>known[x.profile.id]=x.profile);
+    box.innerHTML=r.suggestions.length?r.suggestions.map((x,i)=>{const p=x.profile;return `<article class="sg"><div data-act="view" data-id="${p.id}">${pic(p)}</div><div class="body">
+      <h3><span class="rk">${i+1}</span>${esc(p.firstName)}, ${p.age} <small>${esc(p.city||'')}</small></h3>
+      <div class="aff"><b>Affinité ${x.affinity} %</b><div class="bar"><i style="width:${Math.min(100,x.affinity)}%"></i></div></div>
+      ${x.sharedPoints.length?`<div class="chips"><small>Points communs :</small>${x.sharedPoints.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div>`:''}
+      <p class="why">${esc(x.reason)}</p><p style="margin:0"><button class="btn sm" data-act="like" data-id="${p.id}">Je like</button> <button class="ghost sm" data-act="view" data-id="${p.id}">Voir le profil</button></p></div></article>`}).join('')
+      :`<div class="sgmsg">${SGMSG[r.status]||SGMSG.no_candidates}</div>`}
+  catch(x){box.innerHTML=`<div class="sgmsg">${SGMSG[x.error]||SGMSG.AI_UNAVAILABLE}</div>`}}
+$('#sugRefresh').onclick=loadSug;
+const thumbs=(p,max)=>p.photos.length>1?`<div class="thumbs">${p.photos.slice(0,max).map(i=>`<img loading="lazy" src="/api/photos/${i}" alt="Photo de ${esc(p.firstName)}">`).join('')}</div>`:'';
+const tag=p=>p.single?'<span class="tag">Célibataire</span>':'';
+async function loadDisc(){const q=new URLSearchParams();for(const k of['minAge','maxAge','city']){const v=$('#f_'+k).value.trim();if(v)q.set(k,v)}
+  cards=await api('/api/discover?'+q);cards.forEach(p=>known[p.id]=p);renderCards()}
+function renderCards(){const el=$('#cards');
+  if(!cards.length){el.innerHTML='<p class="empty">Aucun profil célibataire du sexe opposé pour ces critères. Élargissez vos filtres ou revenez bientôt !</p>';return}
+  el.innerHTML='<div class="dgrid">'+cards.map(p=>`<article class="profile"><div data-act="view" data-id="${p.id}">${pic(p)}</div>${thumbs(p,5)}
+    <div class="info"><h2>${esc(p.firstName)}, ${p.age}</h2><small>${esc(p.city||'')}</small>${tag(p)}<p>${esc(p.bio||'')}</p></div>
+    <div class="acts"><button class="ghost" data-act="skip" data-id="${p.id}">Passer</button><button class="btn" data-act="like" data-id="${p.id}">Je like</button></div>
+    <div class="safety"><button class="lnk" data-act="view" data-id="${p.id}">Voir le profil</button> · <button class="lnk" data-act="report" data-id="${p.id}">Signaler</button> · <button class="lnk" data-act="block" data-id="${p.id}">Bloquer</button></div></article>`).join('')+'</div>'}
+async function likeUser(id){const r=await api('/api/like/'+id,'POST');const p=known[id];cards=cards.filter(x=>x.id!==id);renderCards();
+  if(r.match){if(p)matchToast(p);Snd.ding();loadMat();loadConvs()}
+  if(!$('#sug').hidden)loadSug()}
+// Page d'un utilisateur : toutes ses photos
+async function openProfile(id){try{const p=await api('/api/profile/'+id);known[id]=p;
+  $('#pvBody').innerHTML=`<div class="profile" style="max-width:none">${pic(p)}${thumbs(p,6)}<div class="info"><h2>${esc(p.firstName)}, ${p.age}</h2><small>${esc(p.city||'')}</small>${tag(p)}<p>${esc(p.bio||'')}</p></div></div>`;
+  $('#pv').showModal()}catch{alert('Profil indisponible.')}}
+$('#pvc').onclick=()=>$('#pv').close();
+// Clic sur une miniature : change la photo principale de la carte / de la page profil
+document.addEventListener('click',e=>{const t=e.target.closest('.thumbs img');if(!t)return;const m=t.closest('article,#pv')?.querySelector('.pic img');if(m)m.src=t.src});
+
+// ---------- Matchs ----------
+async function loadMat(){const[l,u]=await Promise.all([api('/api/matches'),api('/api/chat/unread')]);unread=u;l.forEach(p=>known[p.id]=p);
+  const n=Object.values(u).reduce((a,b)=>a+b,0);$('#ub').hidden=!n;$('#ub').textContent=n;
+  $('#matList').innerHTML=l.length?l.map(p=>`<div class="item mi"><span data-act="view" data-id="${p.id}" style="cursor:pointer">${pic(p)}</span><div class="n"><b>${esc(p.firstName)}, ${p.age}</b><br><small>${esc(p.city||'')}</small></div><div class="ia">
+    <button class="ghost sm" data-act="chat" data-id="${p.id}">Message${unread[p.id]?`<span class="bdg">${unread[p.id]}</span>`:''}</button>
+    <button class="ghost sm" data-act="acall" data-id="${p.id}">Appel audio</button>
+    <button class="btn sm" data-act="call" data-id="${p.id}">Appel vidéo</button></div>
+    <div class="il"><button class="lnk" data-act="view" data-id="${p.id}">Voir le profil</button><button class="lnk" data-act="report" data-id="${p.id}">Signaler</button><button class="lnk" data-act="block" data-id="${p.id}">Bloquer</button></div></div>`).join(''):'<p class="empty">Pas encore de match. Likez des profils !</p>'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const id=+b.dataset.id;
+  ({accept:()=>acceptLike(id),decline:()=>declineLike(id),closetoast:()=>b.closest('.toast').remove(),gotomat:()=>{$('nav.t [data-v=mat]').click();b.closest('.toast')?.remove()},gotoprof:()=>$('nav.t [data-v=prof]').click(),acall:()=>startCall(id,false),view:()=>openProfile(id),like:()=>likeUser(id),skip:()=>{cards=cards.filter(x=>x.id!==id);renderCards()},call:()=>startCall(id),chat:()=>{b.closest('.toast')?.remove();openChat(id)},block:()=>blockUser(id),closechat:()=>closeThread(),report:()=>openReport(id),unblock:()=>api('/api/safety/block/'+id,'DELETE').then(loadProf),
+    delphoto:()=>api('/api/photos/'+id,'DELETE').then(loadProf),dismiss:()=>api('/api/admin/reports/'+id+'/resolve','POST',{action:'DISMISS'}).then(loadAdm),
+    suspend:()=>confirm('Suspendre ce compte ?')&&api('/api/admin/reports/'+id+'/resolve','POST',{action:'SUSPEND'}).then(loadAdm),
+    reinstate:()=>api('/api/admin/users/'+id+'/reinstate','POST').then(loadAdm)})[b.dataset.act]()});
+
+// ---------- Blocage / signalement ----------
+async function blockUser(id){if(!confirm('Bloquer '+(known[id]?.firstName||'ce profil')+' ? Vous ne pourrez plus vous voir ni vous écrire.'))return;
+  await api('/api/safety/block/'+id,'POST');closeThread();loadDisc();loadMat();loadLikes()}
+function openReport(id){repId=id;$('#rd').value='';$('#rep').showModal()}
+$('#rc').onclick=()=>$('#rep').close();
+$('#rf').onsubmit=async e=>{e.preventDefault();await api('/api/safety/report','POST',{reportedId:repId,reason:$('#rr').value,details:$('#rd').value});$('#rep').close();alert('Merci, votre signalement a été transmis.');loadDisc();loadMat();loadLikes()};
+
+// ---------- Messagerie (onglet Messages) ----------
+const T0=document.title;let convs=[],thread=[],peerTyping=false,typTimer=null,lastTyping=0;
+const setBadge=n=>{$('#ub').hidden=!n;$('#ub').textContent=n;document.title=(n?'('+n+') ':'')+T0};
+const hhmm=d=>new Date(d).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+const dayLbl=d=>{const x=new Date(d),t=new Date(),y=new Date();y.setDate(t.getDate()-1);const same=(a,b)=>a.toDateString()===b.toDateString();
+  return same(x,t)?'Aujourd’hui':same(x,y)?'Hier':x.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})};
+const IC={
+ phone:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.57 3.6a1 1 0 0 1-.25 1z"/></svg>',
+ video:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 6h10a2 2 0 0 1 2 2v1.6l4-2.5a.8.8 0 0 1 1.2.7v9.4a.8.8 0 0 1-1.2.7l-4-2.5V16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/></svg>',
+ more:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>',
+ back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>'};
+// Emojis, par catégorie (séparés par des espaces pour garder les séquences intactes)
+const EMO={'😀':'😀 😃 😄 😁 😆 😅 😂 🤣 😊 😇 🙂 🙃 😉 😌 😍 🥰 😘 😗 😙 😚 😋 😛 😜 🤪 😝 🤗 🤭 🤫 🤔 🤐 🤨 😐 😑 😶 😏 😒 🙄 😬 😔 😪 😴 🤒 🤕 🥵 🥶 🥴 😵 🤯 🥳 😎 🤓 🧐 😕 😟 🙁 😮 😲 😳 🥺 😦 😨 😰 😥 😢 😭 😱 😖 😞 😓 😩 😫 😤 😡 😠 🤬 😈 💀 🙈 🙉 🙊',
+ '👋':'👍 👎 👌 ✌️ 🤞 🤟 🤘 🤙 👈 👉 👆 👇 ☝️ ✋ 🤚 🖐️ 🖖 👋 🤝 🙏 👏 🙌 👐 🤲 💪 🫶 ✍️ 💅 👀 🧠',
+ '❤️':'❤️ 🧡 💛 💚 💙 💜 🖤 🤍 🤎 💔 ❣️ 💕 💞 💓 💗 💖 💘 💝 💟 😍 🥰 😘 💋 💌 🌹 🌷 💐 🥂 🍷 💍 💏 💑 🔥 ✨',
+ '🎉':'🎉 🎊 🎈 🎁 🎂 🍾 🥳 ✨ 🌟 ⭐ 🔥 💯 🎶 🎵 🎤 🎧 🏆 🥇 ⚽ 🏀 🎮 📸 🎬 🎭 🎨',
+ '🍔':'🍔 🍕 🌮 🍟 🍗 🍖 🍣 🍜 🍝 🍰 🍫 🍿 🍩 🍪 🥤 ☕ 🍺 🍉 🍌 🍍 🥭 🍓 🍇 🥥 🥑',
+ '🌍':'🌍 🌴 🌞 🌙 ⛅ ☔ 🏖️ 🚗 ✈️ 🏠 📱 💻 ⌛ 🎓 💼 🇨🇮 🐶 🐱 🦁 🐘 🦋 🌺 🌻'};
+const GAP=15*60*1000;
+const emoOnly=t=>{const e=t.match(/\p{Extended_Pictographic}/gu);return !!e&&e.length<=3&&!t.replace(/\p{Extended_Pictographic}|[‍️\s]/gu,'')};
+const relT=d=>{const x=new Date(d),n=new Date(),s=(n-x)/1000;if(s<60)return 'à l’instant';if(s<3600)return Math.floor(s/60)+' min';
+  if(n.toDateString()===x.toDateString())return hhmm(d);const y=new Date();y.setDate(n.getDate()-1);
+  return y.toDateString()===x.toDateString()?'Hier':x.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'})};
+const brk=(a,b)=>!a||new Date(a.at).toDateString()!==new Date(b.at).toDateString()||new Date(b.at)-new Date(a.at)>GAP;   // nouveau « groupe » dans le temps
+function renderLog(){const el=$('#log2'),mid=me.profile.id,p=known[chatPeer]||{id:chatPeer,firstName:'?',photos:[]};let h='';
+  if(!thread.length&&!peerTyping){h=`<div class="intro">${pic(p)}<h3>${esc(p.firstName)}</h3><p>Vous êtes en match avec ${esc(p.firstName)}. Dites bonjour !</p>
+    <div class="chips"><button type="button" data-q="👋 Salut !">👋 Salut !</button><button type="button" data-q="😊 Comment ça va ?">😊 Comment ça va ?</button><button type="button" data-q="😍">😍</button></div></div>`}
+  else{const lastMine=[...thread].reverse().find(m=>m.from===mid);
+    thread.forEach((m,i)=>{const prev=thread[i-1],nx=thread[i+1],mine=m.from===mid,newSep=brk(prev,m),start=newSep||prev.from!==m.from,end=!nx||nx.from!==m.from||brk(m,nx);
+      if(newSep)h+=`<div class="sep">${dayLbl(m.at)} à ${hhmm(m.at)}</div>`;
+      h+=`<div class="r ${mine?'me':'th'}${start?' s':''}${end?' e':''}">${mine?'':`<span class="ra">${end?pic(p):''}</span>`}<div class="b${emoOnly(m.text)?' emo':''}" title="${hhmm(m.at)}">${esc(m.text)}</div></div>`;
+      if(m===lastMine)h+=`<div class="rs">${m.readAt?pic(p)+'Vu '+hhmm(m.readAt):'Envoyé '+hhmm(m.at)}</div>`});
+    if(peerTyping)h+=`<div class="r th s e"><span class="ra">${pic(p)}</span><div class="b typ" aria-label="${esc(p.firstName)} écrit…"><i></i><i></i><i></i></div></div>`}
+  el.innerHTML=h;el.scrollTop=1e9}
+function setStatus(){const el=$('#pst');if(!el)return;const c=convs.find(c=>c.peer.id===chatPeer),on=!!(c&&c.online);
+  el.textContent=peerTyping?'écrit…':on?'En ligne':'Hors ligne';el.className=peerTyping?'ty':on?'on':'';
+  const pr=$('#th .pres');if(pr)pr.hidden=!on;
+  const lg=$('#log2');if(lg&&!lg.hidden&&chatPeer&&me&&!!lg.querySelector('.typ')!==!!peerTyping)renderLog()}
+let convQ='';
+function renderConvs(){const q=convQ.trim().toLowerCase(),list=convs.filter(c=>!q||c.peer.firstName.toLowerCase().includes(q));
+  $('#cvl').innerHTML=list.length?list.map(c=>`<div class="cv${c.peer.id===chatPeer?' on':''}${c.unread?' unr':''}" data-act="chat" data-id="${c.peer.id}"><span class="av">${pic(c.peer)}${c.online?'<i class="pres" title="En ligne"></i>':''}</span>
+    <div class="m"><b>${esc(c.peer.firstName)}</b><small>${c.lastText?(c.lastFromMe?'Vous : ':'')+esc(c.lastText)+(c.lastAt?' · '+relT(c.lastAt):''):'Nouveau match, dites bonjour !'}</small></div>${c.unread?`<span class="ud" title="${c.unread} message(s) non lu(s)"></span>`:''}</div>`).join('')
+    :`<p class="empty">${convs.length?'Aucune discussion trouvée.':'Pas encore de match : vos conversations apparaîtront ici.'}</p>`}
+async function loadConvs(){try{convs=await api('/api/chat/conversations')}catch{return}
+  convs.forEach(c=>known[c.peer.id]=c.peer);setBadge(convs.reduce((a,c)=>a+c.unread,0));renderConvs();setStatus()}
+function updComposer(){const has=$('#ct').value.trim().length>0;$('#sendBtn').hidden=!has;$('#likeBtn').hidden=has}
+async function openChat(id){
+  if($('#msg').hidden)$('nav.t [data-v=msg]').click();
+  chatPeer=id;peerTyping=false;const p=known[id]||{id,firstName:'?',photos:[]};
+  try{thread=await api('/api/chat/'+id)}catch{alert('Conversation indisponible.');chatPeer=null;return}
+  $('#thph').hidden=true;$('#th').hidden=false;$('#log2').hidden=false;$('#cf').hidden=false;$('.msgr').classList.add('open');$('#emojiPop').hidden=true;
+  $('#th').innerHTML=`<button class="ibtn ghost backb" type="button" data-act="closechat" aria-label="Retour">${IC.back}</button>
+    <span class="av" data-act="view" data-id="${id}" title="Voir le profil">${pic(p)}<i class="pres" hidden></i></span>
+    <div class="who2"><b>${esc(p.firstName)}</b><small id="pst"></small></div><span class="grow"></span>
+    <button class="ibtn ghost" data-act="acall" data-id="${id}" aria-label="Appel audio" title="Appel audio">${IC.phone}</button>
+    <button class="ibtn ghost" data-act="call" data-id="${id}" aria-label="Appel vidéo" title="Appel vidéo">${IC.video}</button>
+    <details class="mm"><summary class="ibtn ghost" aria-label="Plus d’options" title="Plus d’options">${IC.more}</summary><div class="menu"><button type="button" data-act="report" data-id="${id}">🚩 Signaler</button><button type="button" data-act="block" data-id="${id}">🚫 Bloquer</button></div></details>`;
+  renderLog();setStatus();updComposer();$('#ct').focus();loadConvs()}
+function closeThread(){chatPeer=null;thread=[];peerTyping=false;$('.msgr').classList.remove('open');$('#th').hidden=true;$('#log2').hidden=true;$('#cf').hidden=true;$('#thph').hidden=false;loadConvs()}
+async function sendText(t){t=t.trim();if(!t||!chatPeer)return false;
+  try{const m=await api('/api/chat/'+chatPeer,'POST',{text:t});thread.push(m);renderLog();loadConvs();return true}
+  catch{alert('Message non envoyé (limite : 30 par minute).');return false}}
+$('#cf').onsubmit=async e=>{e.preventDefault();const t=$('#ct').value;if(!t.trim())return;$('#ct').value='';updComposer();$('#emojiPop').hidden=true;
+  if(!await sendText(t)){$('#ct').value=t;updComposer()}};
+$('#likeBtn').onclick=()=>sendText('👍');
+$('#ct').addEventListener('input',()=>{updComposer();const n=Date.now();if(chatPeer&&n-lastTyping>2500){lastTyping=n;send({to:chatPeer,type:'typing'})}});
+$('#cs').addEventListener('input',e=>{convQ=e.target.value;renderConvs()});
+$('#log2').addEventListener('click',e=>{const q=e.target.closest('[data-q]');if(q)sendText(q.dataset.q)});
+// Sélecteur d'emojis
+(()=>{const pop=$('#emojiPop'),btn=$('#emojiBtn'),cats=Object.keys(EMO);
+  const show=k=>{$('#eg').innerHTML=EMO[k].split(' ').map(e=>`<button type="button" data-emo="${e}">${e}</button>`).join('');$$('#emojiPop .et button').forEach(b=>b.classList.toggle('on',b.dataset.cat===k))};
+  pop.innerHTML=`<div class="et">${cats.map(k=>`<button type="button" data-cat="${k}" aria-label="Catégorie ${k}">${k}</button>`).join('')}</div><div class="eg" id="eg"></div>`;show(cats[0]);
+  const close=()=>{pop.hidden=true;btn.setAttribute('aria-expanded','false')};
+  btn.onclick=e=>{e.stopPropagation();pop.hidden=!pop.hidden;btn.setAttribute('aria-expanded',String(!pop.hidden))};
+  pop.addEventListener('click',e=>{e.stopPropagation();const c=e.target.closest('[data-cat]');if(c)return show(c.dataset.cat);
+    const m=e.target.closest('[data-emo]');if(!m)return;const ct=$('#ct'),s=ct.selectionStart??ct.value.length,f=ct.selectionEnd??s,em=m.dataset.emo;
+    ct.value=ct.value.slice(0,s)+em+ct.value.slice(f);ct.setSelectionRange(s+em.length,s+em.length);ct.focus();updComposer()});
+  document.addEventListener('click',e=>{if(!pop.hidden&&!pop.contains(e.target))close()});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){close();$('#ct').focus()}});
+  // menu « ⋮ » de l'en-tête de conversation
+  document.addEventListener('click',e=>{$$('details.mm[open]').forEach(d=>{if(!d.contains(e.target)||e.target.closest('.menu button'))d.open=false})})})();
+setInterval(()=>{if(me&&!$('#msg').hidden)loadConvs()},30000);   // met à jour la présence « en ligne »
+
+// ---------- Mon profil ----------
+async function loadProf(){const m=await api('/api/auth/me');me=m;const p=m.profile,f=$('#pf');
+  f.firstName.value=p.firstName;f.city.value=p.city||'';f.bio.value=p.bio||'';f.gender.value=p.gender;f.single.checked=!!p.single;
+  $('#myphotos').innerHTML=p.photos.map(i=>`<div><img src="/api/photos/${i}" alt="Ma photo"><button class="danger sm" data-act="delphoto" data-id="${i}" aria-label="Supprimer la photo">✕</button></div>`).join('')||'<small>Aucune photo pour le moment.</small>';
+  const b=await api('/api/safety/blocked');$('#blocked').innerHTML=b.map(x=>`<div class="item"><div class="n">${esc(x.firstName)}</div><button class="ghost sm" data-act="unblock" data-id="${x.id}">Débloquer</button></div>`).join('')||'<small>Aucun.</small>'}
+$('#up').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('#pmsg').textContent='';const fd=new FormData();fd.append('file',f);
+  try{await api('/api/photos','POST',fd);loadProf()}catch(x){$('#pmsg').textContent=x.error==='MAX_PHOTOS'?'6 photos maximum.':'Image refusée (JPEG ou PNG, 5 Mo max).'}e.target.value=''};
+$('#seeMe').onclick=()=>openProfile(me.profile.id);
+$('#pf').onsubmit=async e=>{e.preventDefault();const d=data(e.target);d.single=!!d.single;await api('/api/account/profile','PUT',d);$('#pfok').textContent='Enregistré ✓';setTimeout(()=>$('#pfok').textContent='',2000)};
+$('#exp').onclick=()=>location.href='/api/account/export';
+$('#del').onclick=async()=>{const pw=prompt('Suppression DÉFINITIVE de votre compte, photos et messages. Saisissez votre mot de passe pour confirmer :');if(!pw)return;
+  try{await api('/api/account','DELETE',{password:pw});alert('Votre compte a été supprimé.');location.reload()}catch{alert('Mot de passe incorrect.')}};
+
+// ---------- Modération ----------
+async function loadAdm(){const l=await api('/api/admin/reports');
+  $('#adm').innerHTML=l.map(r=>`<div class="item"><div class="n"><b>${esc(r.name)}</b> (${esc(r.email)}) ${r.suspended?'<b>– suspendu</b>':''}<br><small>${esc(r.reason)} · ${r.openReports} signalement(s) ouvert(s)</small><br>${esc(r.details)}</div>
+    <button class="ghost sm" data-act="dismiss" data-id="${r.id}">Ignorer</button>${r.suspended?`<button class="ghost sm" data-act="reinstate" data-id="${r.userId}">Réactiver</button>`:''}<button class="danger sm" data-act="suspend" data-id="${r.id}">Suspendre</button></div>`).join('')||'<p class="empty">Aucun signalement en attente.</p>'}
+
+
+// ---------- Likes reçus : notification, accepter / refuser ----------
+let likes=[];
+const dropToast=k=>{const e=document.getElementById('toast-'+k);e&&e.remove()};
+function toast(k,html){dropToast(k);const d=document.createElement('div');d.className='toast';d.id='toast-'+k;d.setAttribute('role','alert');d.innerHTML=html;$('#toasts').appendChild(d)}
+const likeToast=p=>toast('like'+p.id,`${pic(p)}<div><b>💌 ${esc(p.firstName)}, ${p.age} vous a liké(e) !</b><br><small>Acceptez pour créer un match, ou refusez.</small></div>
+  <div class="ta"><button class="ghost sm" data-act="view" data-id="${p.id}">Profil</button><button class="ghost sm" data-act="decline" data-id="${p.id}">Refuser</button><button class="btn sm" data-act="accept" data-id="${p.id}">Accepter</button></div>`);
+const matchToast=p=>toast('match'+p.id,`${pic(p)}<div><b>🎉 C’est un match avec ${esc(p.firstName)} !</b><br><small>Écrivez-lui ou lancez un appel audio ou vidéo.</small></div>
+  <div class="ta"><button class="ghost sm" data-act="closetoast">Plus tard</button><button class="btn sm" data-act="chat" data-id="${p.id}">Écrire</button></div>`);
+function renderLikes(){const n=likes.length;$('#mb').hidden=!n;$('#mb').textContent=n;const box=$('#likesBox');box.hidden=!n;
+  box.innerHTML=n?`<h3>💌 Ils vous ont liké (${n})</h3>`+likes.map(p=>`<div class="item mi"><span data-act="view" data-id="${p.id}" style="cursor:pointer">${pic(p)}</span>
+    <div class="n"><b>${esc(p.firstName)}, ${p.age}</b><br><small>${esc(p.city||'')}</small>${p.bio?`<div class="bio">${esc(p.bio)}</div>`:''}</div>
+    <div class="ia"><button class="ghost sm" data-act="decline" data-id="${p.id}">Refuser</button><button class="btn sm" data-act="accept" data-id="${p.id}">Accepter</button></div>
+    <div class="il"><button class="lnk" data-act="view" data-id="${p.id}">Voir le profil</button><button class="lnk" data-act="report" data-id="${p.id}">Signaler</button><button class="lnk" data-act="block" data-id="${p.id}">Bloquer</button></div></div>`).join(''):''}
+async function loadLikes(first){if(!first)dropToast('sum');try{likes=await api('/api/likes/received')}catch{return}likes.forEach(p=>known[p.id]=p);renderLikes();
+  if(first&&likes.length)toast('sum',`<div class="full"><b>💌 ${likes.length} personne${likes.length>1?'s':''} ${likes.length>1?'vous ont':'vous a'} liké</b><br><small>Répondez-leur dans « Mes matchs ».</small></div><div class="ta"><button class="ghost sm" data-act="closetoast">Plus tard</button><button class="btn sm" data-act="gotomat">Voir</button></div>`)}
+async function acceptLike(id){try{await api('/api/likes/'+id+'/accept','POST')}catch{alert('Action impossible pour le moment.');return}
+  const p=known[id];likes=likes.filter(x=>x.id!==id);renderLikes();dropToast('like'+id);dropToast('sum');if(p)matchToast(p);Snd.ding();loadMat();loadConvs();loadDisc()}
+async function declineLike(id){try{await api('/api/likes/'+id+'/decline','POST')}catch{alert('Action impossible pour le moment.');return}
+  likes=likes.filter(x=>x.id!==id);renderLikes();dropToast('like'+id);dropToast('sum');loadDisc()}
+
+// ---------- Sonneries (générées par le navigateur, aucun fichier audio) ----------
+const Snd={ctx:null,tm:null,
+  ensure(){try{this.ctx=this.ctx||new(window.AudioContext||window.webkitAudioContext)();if(this.ctx.state==='suspended')this.ctx.resume()}catch{}return this.ctx},
+  note(f,t,d,v,type='sine'){const c=this.ctx;if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;o.connect(g);g.connect(c.destination);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.setValueAtTime(v,Math.max(t+.02,t+d-.06));g.gain.linearRampToValueAtTime(0,t+d);o.start(t);o.stop(t+d+.02)},
+  // « tuuut… » entendu par la personne qui appelle
+  out(){const t=this.ctx.currentTime+.05;this.note(440,t,1.6,.11);this.note(480,t,1.6,.11)},
+  // mélodie entendue par la personne appelée
+  inc(){const t=this.ctx.currentTime+.05;for(let r=0;r<2;r++)[659,784,659,784].forEach((f,i)=>this.note(f,t+r*1.0+i*.2,.17,.2,'triangle'))},
+  start(kind){this.stop();if(!this.ensure())return;const f=kind==='out'?()=>this.out():()=>this.inc();f();this.tm=setInterval(f,kind==='out'?5000:3000)},
+  stop(){clearInterval(this.tm);this.tm=null},
+  ding(){if(!this.ensure())return;const t=this.ctx.currentTime+.02;this.note(880,t,.18,.15);this.note(1175,t+.16,.3,.15)}};
+['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>Snd.ensure(),{once:true,passive:true}));
+
+// ---------- WebSocket + WebRTC ----------
+const ICE={iceServers:[{urls:'stun:stun.l.google.com:19302'}]}; // production : ajouter un serveur TURN (coturn)
+const send=o=>ws&&ws.readyState===1&&ws.send(JSON.stringify(o));
+function connect(){ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws/signal');ws.onmessage=e=>onSignal(JSON.parse(e.data));ws.onclose=()=>me&&setTimeout(connect,3000)}
+let tmr=null,t0=0,ringTO=null,callUp=false;
+const startTimer=()=>{if(tmr)return;t0=Date.now();const f=()=>{const x=Math.floor((Date.now()-t0)/1000),h=Math.floor(x/3600),m=String(Math.floor(x/60)%60).padStart(2,'0'),c=String(x%60).padStart(2,'0');$('#ctm').textContent=(h?h+':':'')+m+':'+c};f();tmr=setInterval(f,1000)};
+const nameOf=id=>known[id]?.firstName||'Votre match';
+async function media(v){stream=await navigator.mediaDevices.getUserMedia({video:v,audio:true});$('#local').srcObject=v?stream:null}
+function callMode(v){$('#call').classList.toggle('audio',!v);$('#cam').hidden=!v;
+  $('#aface').innerHTML=v?'':pic(known[peer]||{id:0,firstName:'?',photos:[]})+'<div>'+esc(nameOf(peer))+'</div>'}
+function makePC(){pc=new RTCPeerConnection(ICE);stream.getTracks().forEach(t=>pc.addTrack(t,stream));
+  pc.onicecandidate=e=>e.candidate&&send({to:peer,type:'ice',candidate:e.candidate});
+  pc.ontrack=e=>{Snd.stop();callUp=true;clearTimeout(ringTO);$('#remote').srcObject=e.streams[0];$('#cst').textContent=nameOf(peer);startTimer()};
+  pc.onconnectionstatechange=()=>['failed','disconnected','closed'].includes(pc.connectionState)&&end(false)}
+async function startCall(id,video=true){Snd.ensure();if(!navigator.mediaDevices){alert('Les appels exigent HTTPS (ou localhost).');return}
+  try{peer=id;vid=video;await media(vid)}catch{alert('Autorisez '+(vid?'la caméra et ':'')+'le micro pour appeler.');peer=null;return}
+  $('#call').hidden=false;callMode(vid);$('#cst').textContent=(vid?'Appel vidéo':'Appel audio')+' · '+nameOf(id)+'…';makePC();const o=await pc.createOffer();await pc.setLocalDescription(o);send({to:id,type:'offer',sdp:o,video:vid});Snd.start('out');clearTimeout(ringTO);ringTO=setTimeout(()=>{if(pc&&!callUp){alert(nameOf(id)+' ne répond pas.');end(true)}},45000)}
+async function onSignal(m){
+  if(m.type==='like'){const p=m.profile;known[p.id]=p;if(!likes.some(x=>x.id===p.id)){likes.unshift(p);renderLikes()}likeToast(p);Snd.ding();return}
+  if(m.type==='match'){const p=m.profile;known[p.id]=p;likes=likes.filter(x=>x.id!==p.id);renderLikes();dropToast('like'+p.id);matchToast(p);Snd.ding();loadMat();loadConvs();return}
+  if(m.type==='chat'){
+    if(chatPeer===m.from&&!$('#msg').hidden){thread.push(m);renderLog();peerTyping=false;setStatus();api('/api/chat/'+m.from+'/read','POST')}
+    loadConvs();return}
+  if(m.type==='typing'){if(m.from===chatPeer){peerTyping=true;setStatus();clearTimeout(typTimer);typTimer=setTimeout(()=>{peerTyping=false;setStatus()},4000)}return}
+  if(m.type==='read'){if(m.from===chatPeer){const now=new Date().toISOString();thread.forEach(x=>{if(x.from===me.profile.id&&!x.readAt)x.readAt=now});renderLog()}return}
+  if(m.type==='offer'){if(peer){send({to:m.from,type:'hangup'});return}peer=m.from;offer=m.sdp;vid=m.video!==false;queue=[];if(!known[m.from])await loadMat();$('#ringTxt').textContent=nameOf(m.from)+(vid?' vous appelle en vidéo…':' vous appelle (audio)…');$('#ring').hidden=false;Snd.start('in');navigator.vibrate&&navigator.vibrate([400,200,400])}
+  else if(m.type==='answer'&&pc&&m.from===peer){Snd.stop();callUp=true;clearTimeout(ringTO);$('#cst').textContent=nameOf(peer);await pc.setRemoteDescription(m.sdp);flush()}
+  else if(m.type==='ice'&&m.from===peer){pc&&pc.remoteDescription?pc.addIceCandidate(m.candidate):queue.push(m.candidate)}
+  else if(m.type==='hangup'&&m.from===peer)end(false)
+  else if(m.type==='unavailable'){if(!peer)return;alert(nameOf(m.from)+' n’est pas connecté(e) en ce moment.');end(false)}}
+const flush=()=>{queue.forEach(c=>pc.addIceCandidate(c));queue=[]};
+$('#acc').onclick=async()=>{Snd.stop();$('#ring').hidden=true;try{await media(vid)}catch{alert('Autorisez '+(vid?'la caméra et ':'')+'le micro.');send({to:peer,type:'hangup'});peer=null;return}
+  $('#call').hidden=false;callMode(vid);$('#cst').textContent='Connexion avec '+nameOf(peer)+'…';makePC();await pc.setRemoteDescription(offer);flush();const a=await pc.createAnswer();await pc.setLocalDescription(a);send({to:peer,type:'answer',sdp:a})};
+$('#dec').onclick=()=>{Snd.stop();$('#ring').hidden=true;send({to:peer,type:'hangup'});peer=null;offer=null};
+function end(notify=true){Snd.stop();clearTimeout(ringTO);callUp=false;notify&&peer&&send({to:peer,type:'hangup'});pc&&pc.close();pc=null;stream&&stream.getTracks().forEach(t=>t.stop());stream=null;peer=null;offer=null;queue=[];clearInterval(tmr);tmr=null;$('#ctm').textContent='';$('#cst').textContent='';$('#mic').classList.remove('off');$('#cam').classList.remove('off');$('#call').hidden=true;$('#call').classList.remove('audio');$('#aface').innerHTML='';$('#cam').hidden=false;$('#ring').hidden=true;$('#remote').srcObject=null}
+$('#hang').onclick=()=>end(true);
+const toggle=(id,kind,on,off)=>$(id).onclick=()=>{const t=stream&&stream.getTracks().find(t=>t.kind===kind);if(!t)return;t.enabled=!t.enabled;const b=$(id);b.classList.toggle('off',!t.enabled);b.title=b.ariaLabel=t.enabled?on:off};
+toggle('#mic','audio','Couper le micro','Activer le micro');toggle('#cam','video','Couper la caméra','Activer la caméra');
+
+// ---------- Visite guidée (premier accès) ----------
+const TOURKEY=()=>'cilove_tour_'+(me&&me.profile.id);
+const tourSteps=()=>[
+ {t:'Bienvenue sur CILove, '+me.profile.firstName+' !',x:'Cette visite guidée d’une minute vous montre les boutons essentiels, un par un.'},
+ {sel:'nav.t [data-v=prof]',tab:'prof',t:'Mon profil',x:'Tout commence ici : un profil complet reçoit beaucoup plus de réponses.'},
+ {sel:'#up',tab:'prof',t:'Ajoutez une photo',x:'Cliquez ici pour choisir une photo claire de votre visage (JPEG ou PNG, 6 maximum).'},
+ {sel:'#pf [name=bio]',tab:'prof',t:'Présentez-vous',x:'Écrivez quelques phrases dans « À propos de moi », puis cliquez sur Enregistrer. L’assistant IA s’en sert pour vous proposer des profils compatibles.'},
+ {sel:'nav.t [data-v=sug]',tab:'sug',t:'Suggestions IA',x:'Vos 5 meilleurs profils compatibles, avec le pourcentage d’affinité et les points communs.'},
+ {sel:'nav.t [data-v=disc]',tab:'disc',t:'Découvrir',x:'Parcourez les célibataires et filtrez-les par âge ou par ville.'},
+ {sel:'#cards [data-act=like]',tab:'disc',t:'Je like',x:'Appuyez sur « Je like » pour montrer votre intérêt. Si l’autre personne vous like aussi, c’est un match !',cond:()=>cards.length},
+ {sel:'nav.t [data-v=mat]',tab:'mat',t:'Mes matchs',x:'Vos matchs apparaissent ici : écrivez-leur ou lancez un appel audio ou vidéo.'},
+ {sel:'nav.t [data-v=msg]',tab:'msg',t:'Messages',x:'Toutes vos conversations au même endroit, avec les messages non lus.'},
+ {t:'Vous êtes prêt(e) !',x:'Vous pouvez relancer cette visite à tout moment avec le bouton « ? » en haut à droite.'}
+].filter(s=>!s.cond||s.cond());
+let tOn=false,ti=0,tList=[],tBusy=0;
+const tVis=e=>e&&e.getClientRects().length>0;
+const tWait=async(sel,ms=1800)=>{const t0=Date.now();while(Date.now()-t0<ms){const e=document.querySelector(sel);if(tVis(e))return e;await new Promise(r=>setTimeout(r,60))}return null};
+function tLayout(r){const W=innerWidth,H=innerHeight,set=(id,l,t,w,h)=>{const e=$(id).style;e.left=Math.round(l)+'px';e.top=Math.round(t)+'px';e.width=Math.round(Math.max(0,w))+'px';e.height=Math.round(Math.max(0,h))+'px'};
+  if(!r){set('#tpT',0,0,W,H);set('#tpB',0,H,W,0);set('#tpL',0,0,0,0);set('#tpR',W,0,0,0);$('#tring').style.display='none';return}
+  const a={l:Math.max(0,r.left-8),t:Math.max(0,r.top-8),r:Math.min(W,r.right+8),b:Math.min(H,r.bottom+8)};
+  set('#tpT',0,0,W,a.t);set('#tpB',0,a.b,W,H-a.b);set('#tpL',0,a.t,a.l,a.b-a.t);set('#tpR',a.r,a.t,W-a.r,a.b-a.t);
+  const g=$('#tring');g.style.display='block';set('#tring',a.l,a.t,a.r-a.l,a.b-a.t)}
+function tPlace(r){const b=$('#tbox'),W=innerWidth,H=innerHeight,w=b.offsetWidth,h=b.offsetHeight;let x,y;
+  if(!r){x=(W-w)/2;y=(H-h)/2}else{x=Math.min(Math.max(12,r.left+r.width/2-w/2),W-w-12);
+    y=r.bottom+18+h<=H-12?r.bottom+18:r.top-18-h>=12?r.top-18-h:Math.max(12,H-h-12)}
+  b.style.left=Math.round(x)+'px';b.style.top=Math.round(y)+'px'}
+async function tShow(i,dir=1){const my=++tBusy;ti=i;if(i<0||i>=tList.length)return tEnd(true);const s=tList[i];
+  if(s.tab&&$('#'+s.tab).hidden)$('nav.t [data-v='+s.tab+']').click();
+  let el=null;if(s.sel){el=await tWait(s.sel);if(my!==tBusy)return;if(!el)return tShow(i+dir,dir)}
+  if(el)el.scrollIntoView({block:el.closest('header')?'nearest':'center',inline:'center'});
+  $('#tstep').textContent=(i+1)+' / '+tList.length;$('#tt').textContent=s.t;$('#tx').textContent=s.x;
+  $('#tprev').hidden=i===0;$('#tnext').textContent=i===tList.length-1?'Terminer':(i===0?'Commencer':'Suivant');
+  await new Promise(r=>setTimeout(r,80));if(my!==tBusy)return;
+  const r=el?el.getBoundingClientRect():null;tLayout(r);tPlace(r);$('#tnext').focus({preventScroll:true})}
+function startTour(){if(!me||tOn)return;tList=tourSteps();tOn=true;document.body.style.overflow='hidden';$('#tour').hidden=false;tShow(0)}
+function tEnd(done){if(!tOn)return;tOn=false;tBusy++;$('#tour').hidden=true;document.body.style.overflow='';
+  try{localStorage.setItem(TOURKEY(),'1')}catch{}
+  if($('#sug').hidden)$('nav.t [data-v=sug]').click();scrollTo(0,0)}
+$('#tnext').onclick=()=>ti>=tList.length-1?tEnd(true):tShow(ti+1,1);
+$('#tprev').onclick=()=>tShow(ti-1,-1);$('#tskip').onclick=()=>tEnd(false);
+$('#help').onclick=startTour;
+addEventListener('keydown',e=>{if(!tOn)return;if(e.key==='Escape')tEnd(false);else if(e.key==='ArrowRight')$('#tnext').click();else if(e.key==='ArrowLeft'&&ti>0)$('#tprev').click()});
+addEventListener('resize',()=>tOn&&tShow(ti));
+function maybeTour(){let seen=false;try{seen=!!localStorage.getItem(TOURKEY())}catch{}if(!seen)startTour()}
+
+// ---------- Thèmes ----------
+const THEMES=[
+ {id:'auto',name:'Automatique',bg:'linear-gradient(90deg,#f9f8f6 50%,#121016 50%)',card:'linear-gradient(90deg,#fff 50%,#1c1923 50%)',g:['#5f86e0','#8f96e8','#c9b8f3']},
+ {id:'clair',name:'Clair',bg:'#f9f8f6',card:'#fff',g:['#5f86e0','#8f96e8','#c9b8f3']},
+ {id:'sombre',name:'Sombre',bg:'#121016',card:'#1c1923',g:['#2c3a87','#4a3c9c','#7a55b8']},
+ {id:'ivoire',name:'Côte d’Ivoire',bg:'#fbf7ef',card:'#fff',g:['#f58a1f','#f6c27a','#8fd2a8']},
+ {id:'ocean',name:'Océan',bg:'#f3f8fc',card:'#fff',g:['#1d6fd0','#4ba3ea','#a8d8f7']},
+ {id:'foret',name:'Forêt',bg:'#0d1a14',card:'#162820',g:['#0e5c3a','#1f9d5c','#6cc895']},
+ {id:'rose',name:'Rose',bg:'#fff6f8',card:'#fff',g:['#d6336c','#f0709a','#f9c3d6']}];
+const curTheme=()=>{try{return localStorage.getItem('cilove_theme')||'auto'}catch{return'auto'}};
+function setTheme(id){const r=document.documentElement;id==='auto'?r.removeAttribute('data-theme'):r.dataset.theme=id;try{localStorage.setItem('cilove_theme',id)}catch{}drawThemes()}
+function drawThemes(){const c=curTheme();$('#themeGrid').innerHTML=THEMES.map(t=>`<button type="button" class="thm" data-theme-id="${t.id}" aria-pressed="${t.id===c}"><span class="sw" style="background:${t.bg}"><i style="background:linear-gradient(90deg,${t.g.join(',')})"></i><b style="background:${t.card}"></b></span><span class="nm">${t.name}${t.id===c?' ✓':''}</span></button>`).join('')}
+$('#themeBtn').onclick=()=>{drawThemes();$('#themeDlg').showModal()};
+$('#themeClose').onclick=()=>$('#themeDlg').close();
+$('#themeGrid').onclick=e=>{const b=e.target.closest('[data-theme-id]');if(b)setTheme(b.dataset.themeId)};
+// ---------- Menu profil de la barre sombre (page d'accueil) ----------
+(()=>{const b=$('#pbtn'),p=$('#ppop');if(!b||!p)return;const close=()=>{p.hidden=true;b.setAttribute('aria-expanded','false')};
+  b.onclick=e=>{e.stopPropagation();p.hidden=!p.hidden;b.setAttribute('aria-expanded',String(!p.hidden))};
+  document.addEventListener('click',e=>{if(!p.hidden&&!p.contains(e.target))close()});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){close();b.focus()}});
+  p.querySelector('a').addEventListener('click',close)})();
+// ---------- Boutons « vivants » : halo dégradé au clic (voir aws.css) ----------
+(()=>{const SEL='.btn,.ghost,.danger,.pbtn,.tbtn,.tabs button';
+  const pop=e=>{const b=e.target.closest&&e.target.closest(SEL);if(!b||b.disabled)return;b.classList.add('pop');clearTimeout(b._pt);b._pt=setTimeout(()=>b.classList.remove('pop'),900)};
+  document.addEventListener('pointerdown',pop,{passive:true});
+  document.addEventListener('click',e=>{if(e.detail===0)pop(e)})})();
+</script></body></html>

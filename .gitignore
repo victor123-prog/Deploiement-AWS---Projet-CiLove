@@ -1,0 +1,54 @@
+# ── Secrets : ne JAMAIS pousser ──
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*
+**/application-local.properties
+**/application-secret*.properties
+
+# ── Build Java / Maven ──
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+*.jar
+*.war
+*.log
+hs_err_pid*
+
+# ── Données générées à l'exécution ──
+data/
+uploads/
+photos/
+*.sql.gz
+pgdata/
+
+# ── Python (serveur MCP) ──
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# ── IDE ──
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+nbproject/
+
+# ── Système ──
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Archives et fichiers temporaires ──
+*.zip
+*.tar.gz
+*.tmp
+*.bak
+*.swp

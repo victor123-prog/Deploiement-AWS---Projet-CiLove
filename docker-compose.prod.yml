@@ -1,0 +1,38 @@
+# EC2 + RDS + S3 + SES. Variables : voir le fichier .env.example
+services:
+  app:
+    build: .
+    restart: always
+    environment:
+      DB_URL: ${DB_URL}                 # jdbc:postgresql://<endpoint-rds>:5432/cilove?sslmode=require
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DDL_AUTO: ${DDL_AUTO:-update}     # passer à "validate" une fois Flyway en place
+      BASE_URL: https://${DOMAIN}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      S3_BUCKET: ${S3_BUCKET}           # identifiants fournis par le rôle IAM de l'EC2 (aucune clé dans le code)
+      S3_REGION: ${S3_REGION:-eu-west-3}
+      MAIL_FROM: ${MAIL_FROM}
+      SPRING_MAIL_HOST: ${SMTP_HOST}    # smtp-relay.brevo.com (Brevo)
+      SPRING_MAIL_PORT: 587
+      SPRING_MAIL_USERNAME: ${SMTP_USER}
+      SPRING_MAIL_PASSWORD: ${SMTP_PASSWORD}
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_AUTH: "true"
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_ENABLE: "true"
+      MCP_URL: http://mcp:8000/mcp
+  mcp:                                  # aucun port publié : joignable uniquement par "app" (pas d'authentification côté MCP)
+    build: ./mcp_server
+    restart: always
+    environment:
+      DB_HOST: ${DB_HOST}
+      DB_NAME: ${DB_NAME:-cilove}
+      DB_USER: ${MCP_DB_USER:-${DB_USER}}          # idéalement un utilisateur PostgreSQL en lecture seule
+      DB_PASSWORD: ${MCP_DB_PASSWORD:-${DB_PASSWORD}}
+      DB_SSLMODE: require
+  caddy:
+    image: caddy:2
+    restart: always
+    ports: [ "80:80", "443:443" ]
+    command: caddy reverse-proxy --from ${DOMAIN} --to app:8080
+    volumes: [ "caddy_data:/data" ]
+volumes: { caddy_data: {} }
