@@ -1,3 +1,5 @@
+AUTTEUR : KOUADIO KOUAKOU VICTORIEN ETUDIANT INGENIEUR 
+
 # 💘 CILove
 
 Application web de rencontres pour la Côte d'Ivoire : profils, likes, matchs, messagerie en temps réel, appels audio/vidéo et suggestions par IA.
@@ -118,4 +120,5 @@ cilove/
 
 ## Auteur
 
-**Victorien** : étudiant ingénieur en Data & Intelligence Artificielle, Abidjan.
+**Kouadio Victorien** : étudiant ingénieur en Data & Intelligence Artificielle, Abidjan.
+
