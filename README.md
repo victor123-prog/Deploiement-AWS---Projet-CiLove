@@ -8,6 +8,7 @@ docker + EC2 + RDS + S3
 - ip elestic du serveur : 16.16.102.150
 
   Résumé : Builder une app java(springboot) + serveur MCP(recherche sémantique + requête sql) python , conteneur docker + instance EC2 Base de données RDS + S3
+  Suggestion IA : On collecte les informations avec des requetés SQL pour faire de la recherche sémantique et renvoyer les 5 meilleurs profils pour un match
    
 # 💘 CILove
 
