@@ -3,10 +3,12 @@ AUTTEUR : KOUADIO KOUAKOU VICTORIEN ETUDIANT INGENIEUR
 
 RAPPOERT POUR LE PROJET D'architecture-web : 
 
-EC2 + RDS + S3
+docker + EC2 + RDS + S3
 - lien de mon app déployé sur AWS : https://16.16.102.150.sslip.io/
 - ip elestic du serveur : 16.16.102.150
 
+  Résumé : Builder une app java(springboot) + serveur MCP(recherche sémantique + requête sql) python , conteneur docker + instance EC2 Base de données RDS + S3
+   
 # 💘 CILove
 
 Application web de rencontres pour la Côte d'Ivoire : profils, likes, matchs, messagerie en temps réel, appels audio/vidéo et suggestions par IA.
